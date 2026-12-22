@@ -22,6 +22,7 @@ namespace AssetTrackingPrototype.Forms
             Shown += DashboardForm_Shown;
 
             btnDashboard.Click += btnDashboard_Click;
+            btnHardware.Click += btnHardware_Click;
             btnAddHardware.Click += btnAddHardware_Click;
             btnRefresh.Click += btnRefresh_Click;
             btnExit.Click += btnExit_Click;
@@ -95,6 +96,17 @@ namespace AssetTrackingPrototype.Forms
                     btnAddHardware.Enabled = true;
                 }
             }
+        }
+
+        private async void btnHardware_Click(object sender, EventArgs e)
+        {
+            using (HardwareManagementForm hardwareManagementForm =
+                new HardwareManagementForm())
+            {
+                hardwareManagementForm.ShowDialog(this);
+            }
+
+            await LoadDashboardAsync();
         }
 
         private async void btnDashboard_Click(

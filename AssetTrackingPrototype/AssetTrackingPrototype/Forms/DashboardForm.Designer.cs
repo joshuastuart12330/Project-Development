@@ -180,7 +180,6 @@
             // btnHardware
             // 
             this.btnHardware.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnHardware.Enabled = false;
             this.btnHardware.FlatAppearance.BorderSize = 0;
             this.btnHardware.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnHardware.Font = new System.Drawing.Font("Segoe UI", 11F);

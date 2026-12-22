@@ -20,3 +20,4 @@ C:\Users\joshu\Documents\GitHub\Project-Development\AssetTrackingPrototype\Asset
 C:\Users\joshu\Documents\GitHub\Project-Development\AssetTrackingPrototype\AssetTrackingPrototype\obj\Debug\AssetTrackingPrototype.exe
 C:\Users\joshu\Documents\GitHub\Project-Development\AssetTrackingPrototype\AssetTrackingPrototype\obj\Debug\AssetTrackingPrototype.pdb
 C:\Users\joshu\Documents\GitHub\Project-Development\AssetTrackingPrototype\AssetTrackingPrototype\obj\Debug\AssetTrackingPrototype.Forms.DashboardForm.resources
+C:\Users\joshu\Documents\GitHub\Project-Development\AssetTrackingPrototype\AssetTrackingPrototype\obj\Debug\AssetTrackingPrototype.Forms.HardwareManagementForm.resources

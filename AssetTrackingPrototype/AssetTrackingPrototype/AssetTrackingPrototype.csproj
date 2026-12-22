@@ -105,6 +105,7 @@
     <Compile Include="Repositories\HardwareRepository.cs" />
     <Compile Include="Sevices\HardwareService.cs" />
     <Compile Include="Sevices\SoftwareService.cs" />
+    <Compile Include="Validation\EmployeeValidator.cs" />
     <EmbeddedResource Include="Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
     </EmbeddedResource>
@@ -155,8 +156,6 @@
     <Content Include="Database\SQLQuery FinalBuild.sql" />
     <Content Include="Database\SQLQuery Prototype.sql" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Validation\" />
-  </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

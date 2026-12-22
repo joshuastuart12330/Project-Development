@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using AssetTrackingPrototype.Repositories;
 using AssetTrackingPrototype.Models;
+using AssetTrackingPrototype.Helpers;
 
 namespace AssetTrackingPrototype.Forms
 {
@@ -227,48 +228,10 @@ namespace AssetTrackingPrototype.Forms
         // Configure the appearance of the hardware table
         private void ConfigureGrid()
         {
-            dgvHardware.EnableHeadersVisualStyles = false;
-
-            dgvHardware.ColumnHeadersDefaultCellStyle.BackColor =
-                Color.FromArgb(24, 39, 58);
-
-            dgvHardware.ColumnHeadersDefaultCellStyle.ForeColor =
-                Color.White;
-
-            dgvHardware.ColumnHeadersDefaultCellStyle.Font =
-                new Font("Segoe UI", 10, FontStyle.Bold);
-
-            dgvHardware.ColumnHeadersHeight = 45;
-
-            dgvHardware.DefaultCellStyle.Font =
-                new Font("Segoe UI", 10);
-
-            dgvHardware.DefaultCellStyle.SelectionBackColor =
-                Color.FromArgb(0, 120, 160);
-
-            dgvHardware.DefaultCellStyle.SelectionForeColor =
-                Color.White;
-
-            dgvHardware.AlternatingRowsDefaultCellStyle.BackColor =
-                Color.FromArgb(235, 240, 245);
-
-            dgvHardware.RowTemplate.Height = 35;
-
-            dgvHardware.GridColor = Color.Gainsboro;
+            GridStyleHelper.ApplyStyle(dgvHardware);
 
             dgvHardware.AutoSizeColumnsMode =
                 DataGridViewAutoSizeColumnsMode.DisplayedCells;
-
-            dgvHardware.ReadOnly = true;
-
-            dgvHardware.AllowUserToAddRows = false;
-
-            dgvHardware.AllowUserToDeleteRows = false;
-
-            dgvHardware.MultiSelect = false;
-
-            dgvHardware.SelectionMode =
-                DataGridViewSelectionMode.FullRowSelect;
         }
 
         // Retrieve hardware records from the database

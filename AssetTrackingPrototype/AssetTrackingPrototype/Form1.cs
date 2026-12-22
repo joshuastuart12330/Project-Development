@@ -25,7 +25,42 @@ namespace AssetTrackingPrototype
 
         private void Form1_Load(object sender, EventArgs e)
         {
+            LoadEmployees();
+        }
 
+        private void LoadEmployees()
+        {
+            try
+            {
+                using (EmployeesTableAdapter adapter =
+                    new EmployeesTableAdapter())
+                {
+                    var employees = adapter.GetData()
+                        .OrderBy(employee => employee.LastName)
+                        .ThenBy(employee => employee.FirstName)
+                        .Select(employee => new
+                        {
+                            employee.EmployeeID,
+                            FullName = employee.FirstName + " " +
+                                       employee.LastName + " (" +
+                                       employee.EmailAddress + ")"
+                        })
+                        .ToList();
+
+                    cmbEmployee.DisplayMember = "FullName";
+                    cmbEmployee.ValueMember = "EmployeeID";
+                    cmbEmployee.DataSource = employees;
+                    cmbEmployee.SelectedIndex = -1;
+                }
+            }
+            catch (SqlException)
+            {
+                MessageBox.Show(
+                    "Unable to load employees. Please try again.",
+                    "Database Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
         }
 
         private void AddAsset()
@@ -34,6 +69,12 @@ namespace AssetTrackingPrototype
             {
                 mssql2500520DataSet myDB = new mssql2500520DataSet();
                 mssql2500520DataSetTableAdapters.AssetsTableAdapter assetTableAdapter = new mssql2500520DataSetTableAdapters.AssetsTableAdapter();
+
+                if (cmbEmployee.SelectedValue == null)
+                {
+                    MessageBox.Show("Please select a responsible employee.");
+                    return;
+                }
 
                 mssql2500520DataSet.AssetsRow newRow = myDB.Assets.NewAssetsRow();
 
@@ -52,7 +93,7 @@ namespace AssetTrackingPrototype
 
                 newRow.Notes = txtComment.Text.Trim();
 
-                newRow.EmployeeID = Convert.ToInt32(txtEmpID.Text);
+                newRow.EmployeeID = (int)cmbEmployee.SelectedValue;
 
                 // Add the new row to the DataTable
                 myDB.Assets.AddAssetsRow(newRow);
@@ -132,6 +173,11 @@ namespace AssetTrackingPrototype
         private void button2_Click(object sender, EventArgs e)
         {
             AddAsset();
+        }
+
+        private void label4_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

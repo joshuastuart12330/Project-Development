@@ -23,13 +23,24 @@ namespace AssetTrackingPrototype.Forms
 
             btnDashboard.Click += btnDashboard_Click;
             btnHardware.Click += btnHardware_Click;
+            btnEmployees.Click += btnEmployees_Click;
             btnAddHardware.Click += btnAddHardware_Click;
             btnRefresh.Click += btnRefresh_Click;
             btnExit.Click += btnExit_Click;
         }
 
-        private async void DashboardForm_Shown(
-            object sender, EventArgs e)
+        private async void btnEmployees_Click(object sender, EventArgs e)
+        {
+            using (EmployeeManagementForm employeeForm =
+                new EmployeeManagementForm())
+            {
+                employeeForm.ShowDialog(this);
+            }
+
+            await LoadDashboardAsync();
+        }
+
+        private async void DashboardForm_Shown(object sender, EventArgs e)
         {
             await LoadDashboardAsync();
         }

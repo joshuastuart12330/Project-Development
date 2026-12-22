@@ -146,7 +146,6 @@
             // btnEmployees
             // 
             this.btnEmployees.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnEmployees.Enabled = false;
             this.btnEmployees.FlatAppearance.BorderSize = 0;
             this.btnEmployees.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnEmployees.Font = new System.Drawing.Font("Segoe UI", 11F);

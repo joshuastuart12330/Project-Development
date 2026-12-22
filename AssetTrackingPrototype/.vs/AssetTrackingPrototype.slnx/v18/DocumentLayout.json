@@ -3,6 +3,18 @@
   "WorkspaceRootPath": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|c:\\users\\joshu\\documents\\github\\project-development\\assettrackingprototype\\assettrackingprototype\\forms\\hardwaremanagementform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|solutionrelative:assettrackingprototype\\forms\\hardwaremanagementform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|c:\\users\\joshu\\documents\\github\\project-development\\assettrackingprototype\\assettrackingprototype\\forms\\hardwaremanagementform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|solutionrelative:assettrackingprototype\\forms\\hardwaremanagementform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|c:\\users\\joshu\\documents\\github\\project-development\\assettrackingprototype\\assettrackingprototype\\repositories\\hardwarerepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|solutionrelative:assettrackingprototype\\repositories\\hardwarerepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\assettrackingprototype\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|solutionrelative:assettrackingprototype\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -17,18 +29,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|c:\\users\\joshu\\documents\\github\\project-development\\assettrackingprototype\\assettrackingprototype\\form1.resx||{81828910-B8B3-4D2B-99A3-067027C180C1}",
       "RelativeMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|solutionrelative:assettrackingprototype\\form1.resx||{81828910-B8B3-4D2B-99A3-067027C180C1}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|c:\\users\\joshu\\documents\\github\\project-development\\assettrackingprototype\\assettrackingprototype\\forms\\hardwaremanagementform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|solutionrelative:assettrackingprototype\\forms\\hardwaremanagementform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|c:\\users\\joshu\\documents\\github\\project-development\\assettrackingprototype\\assettrackingprototype\\forms\\hardwaremanagementform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|solutionrelative:assettrackingprototype\\forms\\hardwaremanagementform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|c:\\users\\joshu\\documents\\github\\project-development\\assettrackingprototype\\assettrackingprototype\\repositories\\hardwarerepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|solutionrelative:assettrackingprototype\\repositories\\hardwarerepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|c:\\users\\joshu\\documents\\github\\project-development\\assettrackingprototype\\assettrackingprototype\\forms\\dashboardform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
@@ -74,44 +74,17 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 9,
+          "SelectedChildIndex": 8,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "Form1.resx",
-              "DocumentMoniker": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Form1.resx",
-              "RelativeDocumentMoniker": "AssetTrackingPrototype\\Form1.resx",
-              "ToolTip": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Form1.resx",
-              "RelativeToolTip": "AssetTrackingPrototype\\Form1.resx",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001005|",
-              "WhenOpened": "2026-12-22T23:12:26.266Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 2,
-              "Title": "Form1.Designer.cs",
-              "DocumentMoniker": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Form1.Designer.cs",
-              "RelativeDocumentMoniker": "AssetTrackingPrototype\\Form1.Designer.cs",
-              "ToolTip": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Form1.Designer.cs",
-              "RelativeToolTip": "AssetTrackingPrototype\\Form1.Designer.cs",
-              "ViewState": "AgIAAA8AAAAAAAAAAAAowCUAAABAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-22T23:09:19.945Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
               "Title": "HardwareRepository.cs",
               "DocumentMoniker": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Repositories\\HardwareRepository.cs",
               "RelativeDocumentMoniker": "AssetTrackingPrototype\\Repositories\\HardwareRepository.cs",
               "ToolTip": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Repositories\\HardwareRepository.cs",
               "RelativeToolTip": "AssetTrackingPrototype\\Repositories\\HardwareRepository.cs",
-              "ViewState": "AgIAAFgAAAAAAAAAAAAwwIoAAAABAAAAAAAAAA==",
+              "ViewState": "AgIAAHEAAAAAAAAAAAAwwKMAAAANAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-22T22:41:41.048Z",
               "EditorCaption": "",
@@ -188,7 +161,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 4,
               "Title": "Form1.cs [Design]",
               "DocumentMoniker": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Form1.cs",
               "RelativeDocumentMoniker": "AssetTrackingPrototype\\Form1.cs",
@@ -201,7 +174,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 3,
               "Title": "Form1.cs",
               "DocumentMoniker": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Form1.cs",
               "RelativeDocumentMoniker": "AssetTrackingPrototype\\Form1.cs",
@@ -215,7 +188,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 0,
               "Title": "HardwareManagementForm.cs [Design]",
               "DocumentMoniker": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\HardwareManagementForm.cs",
               "RelativeDocumentMoniker": "AssetTrackingPrototype\\Forms\\HardwareManagementForm.cs",
@@ -228,15 +201,42 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 1,
               "Title": "HardwareManagementForm.cs",
               "DocumentMoniker": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\HardwareManagementForm.cs",
               "RelativeDocumentMoniker": "AssetTrackingPrototype\\Forms\\HardwareManagementForm.cs",
               "ToolTip": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\HardwareManagementForm.cs",
               "RelativeToolTip": "AssetTrackingPrototype\\Forms\\HardwareManagementForm.cs",
-              "ViewState": "AgIAAJ8AAAAAAAAAAAAmwM8AAAARAAAAAAAAAA==",
+              "ViewState": "AgIAACIBAAAAAAAAAAArwEkBAAA8AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-22T22:42:27.542Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Form1.Designer.cs",
+              "DocumentMoniker": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Form1.Designer.cs",
+              "RelativeDocumentMoniker": "AssetTrackingPrototype\\Form1.Designer.cs",
+              "ToolTip": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Form1.Designer.cs",
+              "RelativeToolTip": "AssetTrackingPrototype\\Form1.Designer.cs",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAowCUAAABAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-22T23:09:19.945Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Form1.resx",
+              "DocumentMoniker": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Form1.resx",
+              "RelativeDocumentMoniker": "AssetTrackingPrototype\\Form1.resx",
+              "ToolTip": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Form1.resx",
+              "RelativeToolTip": "AssetTrackingPrototype\\Form1.resx",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001005|",
+              "WhenOpened": "2026-12-22T23:12:26.266Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             },

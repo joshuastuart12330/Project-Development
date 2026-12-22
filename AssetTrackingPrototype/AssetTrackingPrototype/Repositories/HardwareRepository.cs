@@ -135,5 +135,34 @@ namespace AssetTrackingPrototype.Repositories
                 }
             }
         }
+
+        // Delete an existing hardware asset
+        public async Task<bool> DeleteHardwareAsync(int assetID)
+        {
+            const string query = @"
+        DELETE FROM dbo.Assets
+        WHERE AssetID = @AssetID";
+
+            using (SqlConnection connection =
+                new SqlConnection(connectionString))
+            {
+                using (SqlCommand command =
+                    new SqlCommand(query, connection))
+                {
+                    command.CommandTimeout = 15;
+
+                    command.Parameters.Add(
+                        "@AssetID", SqlDbType.Int).Value = assetID;
+
+                    await connection.OpenAsync();
+
+                    int rowsAffected =
+                        await command.ExecuteNonQueryAsync();
+
+                    return rowsAffected == 1;
+                }
+            }
+        }
+
     }
 }

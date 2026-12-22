@@ -30,6 +30,7 @@ namespace AssetTrackingPrototype.Forms
 
             btnAdd.Click += btnAdd_Click;
             btnEdit.Click += btnEdit_Click;
+            btnDelete.Click += btnDelete_Click;
             btnRefresh.Click += btnRefresh_Click;
             btnClose.Click += btnClose_Click;
         }
@@ -79,8 +80,7 @@ namespace AssetTrackingPrototype.Forms
             };
         }
 
-        private async void btnEdit_Click(
-    object sender, EventArgs e)
+        private async void btnEdit_Click(object sender, EventArgs e)
         {
             HardwareAsset selectedAsset = GetSelectedAsset();
 
@@ -103,6 +103,117 @@ namespace AssetTrackingPrototype.Forms
                 if (editForm.ShowDialog(this) == DialogResult.OK)
                 {
                     await LoadHardwareAsync();
+                }
+            }
+        }
+
+        private async void btnDelete_Click(object sender, EventArgs e)
+        {
+            HardwareAsset selectedAsset = GetSelectedAsset();
+
+            if (selectedAsset == null)
+            {
+                MessageBox.Show(
+                    "Please select a hardware asset to delete.",
+                    "No Asset Selected",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                return;
+            }
+
+            // Ask the user to confirm the deletion
+            DialogResult confirmation = MessageBox.Show(
+                "Are you sure you want to delete this hardware asset?\n\n" +
+                "System Name: " + selectedAsset.SystemName + "\n" +
+                "Model: " + selectedAsset.Model + "\n" +
+                "Manufacturer: " + selectedAsset.Manufacturer + "\n\n" +
+                "This action cannot be undone.",
+                "Confirm Hardware Deletion",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning,
+                MessageBoxDefaultButton.Button2);
+
+            if (confirmation != DialogResult.Yes)
+                return;
+
+            btnDelete.Enabled = false;
+            btnEdit.Enabled = false;
+            btnAdd.Enabled = false;
+            btnRefresh.Enabled = false;
+
+            try
+            {
+                bool deleted =
+                    await hardwareRepository.DeleteHardwareAsync(
+                        selectedAsset.AssetID);
+
+                if (IsDisposed || Disposing)
+                    return;
+
+                if (deleted)
+                {
+                    MessageBox.Show(
+                        "Hardware asset deleted successfully.",
+                        "Deletion Successful",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
+                }
+                else
+                {
+                    MessageBox.Show(
+                        "The selected asset no longer exists.",
+                        "Asset Not Found",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+                }
+
+                await LoadHardwareAsync();
+            }
+            catch (SqlException ex) when (ex.Number == 547)
+            {
+                if (!IsDisposed && !Disposing)
+                {
+                    MessageBox.Show(
+                        "This hardware asset has associated records.\n\n" +
+                        "Remove any linked software installations " +
+                        "before deleting this asset.",
+                        "Deletion Restricted",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+                }
+            }
+            catch (SqlException)
+            {
+                if (!IsDisposed && !Disposing)
+                {
+                    MessageBox.Show(
+                        "Unable to delete the hardware asset. " +
+                        "Please check your database connection.",
+                        "Database Error",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
+                }
+            }
+            catch (Exception)
+            {
+                if (!IsDisposed && !Disposing)
+                {
+                    MessageBox.Show(
+                        "An unexpected error occurred while deleting the asset.",
+                        "Deletion Error",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
+                }
+            }
+            finally
+            {
+                if (!IsDisposed && !Disposing)
+                {
+                    btnDelete.Enabled = hardwareTable != null;
+                    btnEdit.Enabled = hardwareTable != null;
+                    btnAdd.Enabled = true;
+                    btnRefresh.Enabled = true;
                 }
             }
         }
@@ -171,6 +282,7 @@ namespace AssetTrackingPrototype.Forms
             btnRefresh.Enabled = false;
             btnAdd.Enabled = false;
             btnEdit.Enabled = false;
+            btnDelete.Enabled = false;
 
             lblStatus.Text = "Loading hardware assets...";
 
@@ -216,9 +328,12 @@ namespace AssetTrackingPrototype.Forms
                     btnRefresh.Enabled = true;
                     btnAdd.Enabled = true;
                     btnEdit.Enabled = hardwareTable != null;
+                    btnDelete.Enabled = hardwareTable != null;
                 }
             }
         }
+
+
 
         // Hide internal IDs and display readable column headings
         private void ConfigureColumns()

@@ -30,12 +30,12 @@
         {
             this.components = new System.ComponentModel.Container();
             this.button1 = new System.Windows.Forms.Button();
-            this.txtSystemName = new System.Windows.Forms.Label();
+            this.txtSystemName = new System.Windows.Forms.TextBox();
             this.label2 = new System.Windows.Forms.Label();
-            this.txtModel = new System.Windows.Forms.Label();
-            this.txtManufacturer = new System.Windows.Forms.Label();
-            this.txtAssetType = new System.Windows.Forms.Label();
-            this.txtIPAddress = new System.Windows.Forms.Label();
+            this.txtModel = new System.Windows.Forms.TextBox();
+            this.txtManufacturer = new System.Windows.Forms.TextBox();
+            this.txtAssetType = new System.Windows.Forms.TextBox();
+            this.txtIPAddress = new System.Windows.Forms.TextBox();
             this.txtComment = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
@@ -264,12 +264,12 @@
         #endregion
 
         private System.Windows.Forms.Button button1;
-        private System.Windows.Forms.Label txtSystemName;
+        private System.Windows.Forms.TextBox txtSystemName;
         private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.Label txtModel;
-        private System.Windows.Forms.Label txtManufacturer;
-        private System.Windows.Forms.Label txtAssetType;
-        private System.Windows.Forms.Label txtIPAddress;
+        private System.Windows.Forms.TextBox txtModel;
+        private System.Windows.Forms.TextBox txtManufacturer;
+        private System.Windows.Forms.TextBox txtAssetType;
+        private System.Windows.Forms.TextBox txtIPAddress;
         private System.Windows.Forms.TextBox txtComment;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label label3;

@@ -1,6 +1,8 @@
 ﻿using System.Data;
 using System.Data.SqlClient;
 using System.Threading.Tasks;
+using AssetTrackingPrototype.Models;
+using System;
 
 namespace AssetTrackingPrototype.Repositories
 {
@@ -52,6 +54,84 @@ namespace AssetTrackingPrototype.Repositories
 
                         return hardwareTable;
                     }
+                }
+            }
+        }
+
+        // Update an existing hardware asset
+        public async Task<bool> UpdateHardwareAsync(HardwareAsset asset)
+        {
+            const string query = @"
+        UPDATE dbo.Assets
+        SET
+            SystemName = @SystemName,
+            Model = @Model,
+            Manufacturer = @Manufacturer,
+            AssetType = @AssetType,
+            IPAddress = @IPAddress,
+            PurchaseDate = @PurchaseDate,
+            Notes = @Notes,
+            EmployeeID = @EmployeeID
+        WHERE AssetID = @AssetID";
+
+            using (SqlConnection connection =
+                new SqlConnection(connectionString))
+            {
+                using (SqlCommand command =
+                    new SqlCommand(query, connection))
+                {
+                    command.CommandTimeout = 15;
+
+                    command.Parameters.Add(
+                        "@AssetID", SqlDbType.Int).Value =
+                        asset.AssetID;
+
+                    command.Parameters.Add(
+                        "@SystemName", SqlDbType.NVarChar, 255).Value =
+                        asset.SystemName;
+
+                    command.Parameters.Add(
+                        "@Model", SqlDbType.NVarChar, 255).Value =
+                        string.IsNullOrWhiteSpace(asset.Model)
+                            ? (object)DBNull.Value
+                            : asset.Model;
+
+                    command.Parameters.Add(
+                        "@Manufacturer", SqlDbType.NVarChar, 255).Value =
+                        string.IsNullOrWhiteSpace(asset.Manufacturer)
+                            ? (object)DBNull.Value
+                            : asset.Manufacturer;
+
+                    command.Parameters.Add(
+                        "@AssetType", SqlDbType.NVarChar, 100).Value =
+                        asset.AssetType;
+
+                    command.Parameters.Add(
+                        "@IPAddress", SqlDbType.VarChar, 45).Value =
+                        string.IsNullOrWhiteSpace(asset.IPAddress)
+                            ? (object)DBNull.Value
+                            : asset.IPAddress;
+
+                    command.Parameters.Add(
+                        "@PurchaseDate", SqlDbType.Date).Value =
+                        (object)asset.PurchaseDate ?? DBNull.Value;
+
+                    command.Parameters.Add(
+                        "@Notes", SqlDbType.NVarChar, -1).Value =
+                        string.IsNullOrWhiteSpace(asset.Notes)
+                            ? (object)DBNull.Value
+                            : asset.Notes;
+
+                    command.Parameters.Add(
+                        "@EmployeeID", SqlDbType.Int).Value =
+                        asset.EmployeeID;
+
+                    await connection.OpenAsync();
+
+                    int rowsAffected =
+                        await command.ExecuteNonQueryAsync();
+
+                    return rowsAffected == 1;
                 }
             }
         }

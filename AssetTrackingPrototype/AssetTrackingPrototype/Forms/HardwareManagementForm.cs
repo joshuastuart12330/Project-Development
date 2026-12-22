@@ -5,6 +5,7 @@ using System.Drawing;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using AssetTrackingPrototype.Repositories;
+using AssetTrackingPrototype.Models;
 
 namespace AssetTrackingPrototype.Forms
 {
@@ -28,8 +29,82 @@ namespace AssetTrackingPrototype.Forms
             txtSearch.TextChanged += txtSearch_TextChanged;
 
             btnAdd.Click += btnAdd_Click;
+            btnEdit.Click += btnEdit_Click;
             btnRefresh.Click += btnRefresh_Click;
             btnClose.Click += btnClose_Click;
+        }
+
+        // Convert the selected database row into a hardware object
+        private HardwareAsset GetSelectedAsset()
+        {
+            if (dgvHardware.SelectedRows.Count == 0)
+            {
+                return null;
+            }
+
+            DataGridViewRow selectedRow =
+                dgvHardware.SelectedRows[0];
+
+            DataRowView rowView =
+                selectedRow.DataBoundItem as DataRowView;
+
+            if (rowView == null)
+            {
+                return null;
+            }
+
+            DataRow row = rowView.Row;
+
+            return new HardwareAsset
+            {
+                AssetID = Convert.ToInt32(row["AssetID"]),
+
+                SystemName = row["SystemName"].ToString(),
+
+                Model = row["Model"].ToString(),
+
+                Manufacturer = row["Manufacturer"].ToString(),
+
+                AssetType = row["AssetType"].ToString(),
+
+                IPAddress = row["IPAddress"].ToString(),
+
+                Notes = row["Notes"].ToString(),
+
+                EmployeeID = Convert.ToInt32(row["EmployeeID"]),
+
+                PurchaseDate = row.IsNull("PurchaseDate")
+                    ? (DateTime?)null
+                    : Convert.ToDateTime(row["PurchaseDate"])
+            };
+        }
+
+        private async void btnEdit_Click(
+    object sender, EventArgs e)
+        {
+            HardwareAsset selectedAsset = GetSelectedAsset();
+
+            if (selectedAsset == null)
+            {
+                MessageBox.Show(
+                    "Please select a hardware asset to edit.",
+                    "No Asset Selected",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                return;
+            }
+
+            using (Form1 editForm = new Form1(selectedAsset))
+            {
+                editForm.StartPosition =
+                    FormStartPosition.CenterParent;
+
+                if (editForm.ShowDialog(this) == DialogResult.OK)
+                {
+                    await LoadHardwareAsync();
+                }
+            }
         }
 
         private async void HardwareManagementForm_Shown(
@@ -95,6 +170,7 @@ namespace AssetTrackingPrototype.Forms
 
             btnRefresh.Enabled = false;
             btnAdd.Enabled = false;
+            btnEdit.Enabled = false;
 
             lblStatus.Text = "Loading hardware assets...";
 
@@ -139,6 +215,7 @@ namespace AssetTrackingPrototype.Forms
                 {
                     btnRefresh.Enabled = true;
                     btnAdd.Enabled = true;
+                    btnEdit.Enabled = hardwareTable != null;
                 }
             }
         }

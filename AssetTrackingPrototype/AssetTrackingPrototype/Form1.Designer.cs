@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.button1 = new System.Windows.Forms.Button();
             this.txtSystemName = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
@@ -42,6 +43,13 @@
             this.label4 = new System.Windows.Forms.Label();
             this.button2 = new System.Windows.Forms.Button();
             this.cmbEmployee = new System.Windows.Forms.ComboBox();
+            this.label5 = new System.Windows.Forms.Label();
+            this.label6 = new System.Windows.Forms.Label();
+            this.label7 = new System.Windows.Forms.Label();
+            this.label8 = new System.Windows.Forms.Label();
+            this.label9 = new System.Windows.Forms.Label();
+            this.errorProvider1 = new System.Windows.Forms.ErrorProvider(this.components);
+            ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).BeginInit();
             this.SuspendLayout();
             // 
             // button1
@@ -59,9 +67,8 @@
             this.txtSystemName.AutoSize = true;
             this.txtSystemName.Location = new System.Drawing.Point(62, 60);
             this.txtSystemName.Name = "txtSystemName";
-            this.txtSystemName.Size = new System.Drawing.Size(35, 13);
+            this.txtSystemName.Size = new System.Drawing.Size(0, 13);
             this.txtSystemName.TabIndex = 6;
-            this.txtSystemName.Text = "Name";
             // 
             // label2
             // 
@@ -78,36 +85,32 @@
             this.txtModel.AutoSize = true;
             this.txtModel.Location = new System.Drawing.Point(62, 102);
             this.txtModel.Name = "txtModel";
-            this.txtModel.Size = new System.Drawing.Size(36, 13);
+            this.txtModel.Size = new System.Drawing.Size(0, 13);
             this.txtModel.TabIndex = 8;
-            this.txtModel.Text = "Model";
             // 
             // txtManufacturer
             // 
             this.txtManufacturer.AutoSize = true;
             this.txtManufacturer.Location = new System.Drawing.Point(62, 142);
             this.txtManufacturer.Name = "txtManufacturer";
-            this.txtManufacturer.Size = new System.Drawing.Size(70, 13);
+            this.txtManufacturer.Size = new System.Drawing.Size(0, 13);
             this.txtManufacturer.TabIndex = 9;
-            this.txtManufacturer.Text = "Manufacturer";
             // 
             // txtAssetType
             // 
             this.txtAssetType.AutoSize = true;
             this.txtAssetType.Location = new System.Drawing.Point(62, 180);
             this.txtAssetType.Name = "txtAssetType";
-            this.txtAssetType.Size = new System.Drawing.Size(31, 13);
+            this.txtAssetType.Size = new System.Drawing.Size(0, 13);
             this.txtAssetType.TabIndex = 10;
-            this.txtAssetType.Text = "Type";
             // 
             // txtIPAddress
             // 
             this.txtIPAddress.AutoSize = true;
             this.txtIPAddress.Location = new System.Drawing.Point(62, 218);
             this.txtIPAddress.Name = "txtIPAddress";
-            this.txtIPAddress.Size = new System.Drawing.Size(58, 13);
+            this.txtIPAddress.Size = new System.Drawing.Size(0, 13);
             this.txtIPAddress.TabIndex = 11;
-            this.txtIPAddress.Text = "IP Address";
             // 
             // txtComment
             // 
@@ -174,11 +177,67 @@
             this.cmbEmployee.Size = new System.Drawing.Size(121, 21);
             this.cmbEmployee.TabIndex = 20;
             // 
+            // label5
+            // 
+            this.label5.AutoSize = true;
+            this.label5.Location = new System.Drawing.Point(65, 44);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(35, 13);
+            this.label5.TabIndex = 21;
+            this.label5.Text = "Name";
+            // 
+            // label6
+            // 
+            this.label6.AutoSize = true;
+            this.label6.Location = new System.Drawing.Point(62, 89);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(36, 13);
+            this.label6.TabIndex = 22;
+            this.label6.Text = "Model";
+            this.label6.Click += new System.EventHandler(this.label6_Click);
+            // 
+            // label7
+            // 
+            this.label7.AutoSize = true;
+            this.label7.Location = new System.Drawing.Point(62, 129);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(70, 13);
+            this.label7.TabIndex = 23;
+            this.label7.Text = "Manufacturer";
+            this.label7.Click += new System.EventHandler(this.label7_Click);
+            // 
+            // label8
+            // 
+            this.label8.AutoSize = true;
+            this.label8.Location = new System.Drawing.Point(62, 167);
+            this.label8.Name = "label8";
+            this.label8.Size = new System.Drawing.Size(31, 13);
+            this.label8.TabIndex = 24;
+            this.label8.Text = "Type";
+            // 
+            // label9
+            // 
+            this.label9.AutoSize = true;
+            this.label9.Location = new System.Drawing.Point(62, 205);
+            this.label9.Name = "label9";
+            this.label9.Size = new System.Drawing.Size(58, 13);
+            this.label9.TabIndex = 25;
+            this.label9.Text = "IP Address";
+            // 
+            // errorProvider1
+            // 
+            this.errorProvider1.ContainerControl = this;
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(585, 348);
+            this.Controls.Add(this.label9);
+            this.Controls.Add(this.label8);
+            this.Controls.Add(this.label7);
+            this.Controls.Add(this.label6);
+            this.Controls.Add(this.label5);
             this.Controls.Add(this.cmbEmployee);
             this.Controls.Add(this.button2);
             this.Controls.Add(this.label4);
@@ -196,6 +255,7 @@
             this.Name = "Form1";
             this.Text = "Form1";
             this.Load += new System.EventHandler(this.Form1_Load);
+            ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -217,6 +277,12 @@
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Button button2;
         private System.Windows.Forms.ComboBox cmbEmployee;
+        private System.Windows.Forms.Label label5;
+        private System.Windows.Forms.Label label6;
+        private System.Windows.Forms.Label label7;
+        private System.Windows.Forms.Label label8;
+        private System.Windows.Forms.Label label9;
+        private System.Windows.Forms.ErrorProvider errorProvider1;
     }
 }
 

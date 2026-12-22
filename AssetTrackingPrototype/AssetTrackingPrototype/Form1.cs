@@ -178,12 +178,76 @@ namespace AssetTrackingPrototype
 
         }
 
+        private bool ValidateAsset()
+        {
+            errorProvider1.Clear();
+
+            bool isValid = true;
+
+            if (string.IsNullOrWhiteSpace(txtSystemName.Text))
+            {
+                errorProvider1.SetError(
+                    txtSystemName, "System name is required.");
+
+                isValid = false;
+            }
+
+            if (string.IsNullOrWhiteSpace(txtAssetType.Text))
+            {
+                errorProvider1.SetError(
+                    txtAssetType, "Asset type is required.");
+
+                isValid = false;
+            }
+
+            if (cmbEmployee.SelectedValue == null)
+            {
+                errorProvider1.SetError(
+                    cmbEmployee, "Select a responsible employee.");
+
+                isValid = false;
+            }
+
+            if (!string.IsNullOrWhiteSpace(txtIPAddress.Text) &&
+                !IPAddress.TryParse(txtIPAddress.Text.Trim(), out _))
+            {
+                errorProvider1.SetError(
+                    txtIPAddress, "Enter a valid IP address.");
+
+                isValid = false;
+            }
+
+            if (dtpPurchaseDate.Checked &&
+                dtpPurchaseDate.Value.Date > DateTime.Today)
+            {
+                errorProvider1.SetError(
+                    dtpPurchaseDate, "Purchase date cannot be in the future.");
+
+                isValid = false;
+            }
+
+            return isValid;
+        }
+
         private void button2_Click(object sender, EventArgs e)
         {
-            AddAsset();
+            if (ValidateAsset())
+            {
+                AddAsset();
+            }
         }
 
         private void label4_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label6_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label7_Click(object sender, EventArgs e)
         {
 
         }

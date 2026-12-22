@@ -13,11 +13,14 @@ using System.Net;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using AssetTrackingPrototype.Models;
+using AssetTrackingPrototype.Services;
 
 namespace AssetTrackingPrototype
 {
     public partial class Form1 : Form
     {
+        private readonly HardwareService hardwareService = new HardwareService();
         public Form1()
         {
             InitializeComponent();
@@ -128,54 +131,52 @@ namespace AssetTrackingPrototype
             }
         }
 
-        private void button1_Click(object sender, EventArgs e)
+        private async void button1_Click(object sender, EventArgs e)
         {
+            button1.Enabled = false;
+            button1.Text = "Scanning...";
+
             try
             {
-                //system Name
-                txtSystemName.Text = Environment.MachineName;
+                HardwareAsset asset = await Task.Run(
+                    () => hardwareService.GetHardwareInformation());
 
-                //retrieve hardware information directly from Windows
-                using (ManagementObjectSearcher searcher =
-                    new ManagementObjectSearcher(
-                        "SELECT Model, Manufacturer, SystemType FROM Win32_ComputerSystem"))
-                {
-                    foreach (ManagementObject obj in searcher.Get())
-                    {
-                        txtModel.Text = obj["Model"]?.ToString() ?? "";
-                        txtManufacturer.Text = obj["Manufacturer"]?.ToString() ?? "";
-                        txtAssetType.Text = obj["SystemType"]?.ToString() ?? "";
-
-                        break;
-                    }
-                }
-
-                //ip address
-                string ipAddress = "";
-
-                foreach (var address in Dns.GetHostAddresses(
-                    Environment.MachineName))
-                {
-                    if (address.AddressFamily ==
-                        System.Net.Sockets.AddressFamily.InterNetwork &&
-                        !IPAddress.IsLoopback(address))
-                    {
-                        ipAddress = address.ToString();
-                        break;
-                    }
-                }
-
-                txtIPAddress.Text = ipAddress;
+                txtSystemName.Text = asset.SystemName;
+                txtModel.Text = asset.Model;
+                txtManufacturer.Text = asset.Manufacturer;
+                txtAssetType.Text = asset.AssetType;
+                txtIPAddress.Text = asset.IPAddress;
             }
-            catch (Exception ex)
+            catch (ManagementException)
             {
                 MessageBox.Show(
-                    "Error retrieving device information: " + ex.Message,
-                    "Device Information",
+                    "Unable to retrieve hardware information. " +
+                    "Please enter the details manually.",
+                    "Hardware Scan Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+            }
+            catch (UnauthorizedAccessException)
+            {
+                MessageBox.Show(
+                    "Permission to retrieve hardware information was denied.",
+                    "Access Denied",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+            }
+            catch (Exception)
+            {
+                MessageBox.Show(
+                    "An unexpected error occurred during the hardware scan.",
+                    "Hardware Scan Error",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
             }
-
+            finally
+            {
+                button1.Enabled = true;
+                button1.Text = "Scan Hardware";
+            }
         }
 
         private bool ValidateAsset()

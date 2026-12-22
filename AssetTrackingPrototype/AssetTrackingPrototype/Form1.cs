@@ -28,45 +28,6 @@ namespace AssetTrackingPrototype
 
         }
 
-        private string GetAssetType(ushort[] chassisTypes)
-        {
-            if (chassisTypes == null || chassisTypes.Length == 0)
-                return "Unknown";
-
-            foreach (ushort type in chassisTypes)
-            {
-                switch (type)
-                {
-                    case 3:
-                    case 4:
-                    case 5:
-                    case 6:
-                    case 7:
-                    case 15:
-                    case 16:
-                        return "Desktop";
-
-                    case 8:
-                    case 9:
-                    case 10:
-                    case 14:
-                        return "Laptop";
-
-                    case 11:
-                    case 12:
-                        return "Portable";
-
-                    case 23:
-                        return "Server";
-
-                    default:
-                        continue;
-                }
-            }
-
-            return "Unknown";
-        }
-
         private void AddAsset()
         {
             try
@@ -125,28 +86,18 @@ namespace AssetTrackingPrototype
                 //system Name
                 txtSystemName.Text = Environment.MachineName;
 
-                //model and manufacturer
+                //retrieve hardware information directly from Windows
                 using (ManagementObjectSearcher searcher =
                     new ManagementObjectSearcher(
-                        "SELECT Model, Manufacturer FROM Win32_ComputerSystem"))
+                        "SELECT Model, Manufacturer, SystemType FROM Win32_ComputerSystem"))
                 {
                     foreach (ManagementObject obj in searcher.Get())
                     {
                         txtModel.Text = obj["Model"]?.ToString() ?? "";
                         txtManufacturer.Text = obj["Manufacturer"]?.ToString() ?? "";
-                    }
-                }
+                        txtAssetType.Text = obj["SystemType"]?.ToString() ?? "";
 
-                //asset type
-                using (ManagementObjectSearcher searcher =
-                    new ManagementObjectSearcher(
-                        "SELECT ChassisTypes FROM Win32_SystemEnclosure"))
-                {
-                    foreach (ManagementObject obj in searcher.Get())
-                    {
-                        ushort[] chassisTypes = (ushort[])obj["ChassisTypes"];
-
-                        txtAssetType.Text = GetAssetType(chassisTypes);
+                        break;
                     }
                 }
 

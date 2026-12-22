@@ -38,7 +38,7 @@
             this.txtComment = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
-            this.dateTimePicker1 = new System.Windows.Forms.DateTimePicker();
+            this.dtpPurchaseDate = new System.Windows.Forms.DateTimePicker();
             this.label4 = new System.Windows.Forms.Label();
             this.button2 = new System.Windows.Forms.Button();
             this.cmbEmployee = new System.Windows.Forms.ComboBox();
@@ -135,12 +135,15 @@
             this.label3.TabIndex = 15;
             this.label3.Text = "Date of Purchase (optional)";
             // 
-            // dateTimePicker1
+            // dtpPurchaseDate
             // 
-            this.dateTimePicker1.Location = new System.Drawing.Point(323, 136);
-            this.dateTimePicker1.Name = "dateTimePicker1";
-            this.dateTimePicker1.Size = new System.Drawing.Size(150, 20);
-            this.dateTimePicker1.TabIndex = 16;
+            this.dtpPurchaseDate.Checked = false;
+            this.dtpPurchaseDate.Format = System.Windows.Forms.DateTimePickerFormat.Short;
+            this.dtpPurchaseDate.Location = new System.Drawing.Point(323, 136);
+            this.dtpPurchaseDate.Name = "dtpPurchaseDate";
+            this.dtpPurchaseDate.ShowCheckBox = true;
+            this.dtpPurchaseDate.Size = new System.Drawing.Size(150, 20);
+            this.dtpPurchaseDate.TabIndex = 16;
             // 
             // label4
             // 
@@ -179,7 +182,7 @@
             this.Controls.Add(this.cmbEmployee);
             this.Controls.Add(this.button2);
             this.Controls.Add(this.label4);
-            this.Controls.Add(this.dateTimePicker1);
+            this.Controls.Add(this.dtpPurchaseDate);
             this.Controls.Add(this.label3);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.txtComment);
@@ -210,7 +213,7 @@
         private System.Windows.Forms.TextBox txtComment;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.DateTimePicker dateTimePicker1;
+        private System.Windows.Forms.DateTimePicker dtpPurchaseDate;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Button button2;
         private System.Windows.Forms.ComboBox cmbEmployee;

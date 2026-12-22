@@ -26,6 +26,7 @@ namespace AssetTrackingPrototype
         private void Form1_Load(object sender, EventArgs e)
         {
             LoadEmployees();
+            dtpPurchaseDate.MaxDate = DateTime.Today;
         }
 
         private void LoadEmployees()
@@ -89,7 +90,14 @@ namespace AssetTrackingPrototype
 
                 newRow.IPAddress = txtIPAddress.Text.Trim();
 
-                newRow.PurchaseDate = dateTimePicker1.Value.Date;
+                if (dtpPurchaseDate.Checked)
+                {
+                    newRow.PurchaseDate = dtpPurchaseDate.Value.Date;
+                }
+                else
+                {
+                    newRow.SetPurchaseDateNull();
+                }
 
                 newRow.Notes = txtComment.Text.Trim();
 

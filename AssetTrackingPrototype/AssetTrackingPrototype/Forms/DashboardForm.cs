@@ -1,0 +1,143 @@
+﻿using System;
+using System.Data.SqlClient;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using AssetTrackingPrototype.Models;
+using AssetTrackingPrototype.Repositories;
+
+namespace AssetTrackingPrototype.Forms
+{
+    public partial class DashboardForm : Form
+    {
+        private readonly DashboardRepository dashboardRepository =
+            new DashboardRepository();
+
+        private bool isLoading;
+
+        public DashboardForm()
+        {
+            InitializeComponent();
+
+            // Register dashboard events
+            Shown += DashboardForm_Shown;
+
+            btnDashboard.Click += btnDashboard_Click;
+            btnAddHardware.Click += btnAddHardware_Click;
+            btnRefresh.Click += btnRefresh_Click;
+            btnExit.Click += btnExit_Click;
+        }
+
+        private async void DashboardForm_Shown(
+            object sender, EventArgs e)
+        {
+            await LoadDashboardAsync();
+        }
+
+        private async Task LoadDashboardAsync()
+        {
+            if (isLoading)
+                return;
+
+            isLoading = true;
+
+            btnRefresh.Enabled = false;
+            btnAddHardware.Enabled = false;
+
+            lblStatus.Text = "Loading dashboard...";
+
+            try
+            {
+                DashboardStatistics statistics =
+                    await dashboardRepository.GetStatisticsAsync();
+
+                if (IsDisposed || Disposing)
+                    return;
+
+                lblHardwareCount.Text =
+                    statistics.HardwareCount.ToString();
+
+                lblSoftwareCount.Text =
+                    statistics.SoftwareCount.ToString();
+
+                lblEmployeeCount.Text =
+                    statistics.EmployeeCount.ToString();
+
+                lblInstallationCount.Text =
+                    statistics.InstallationCount.ToString();
+
+                lblStatus.Text =
+                    "Last updated: " +
+                    DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss");
+            }
+            catch (SqlException)
+            {
+                if (!IsDisposed && !Disposing)
+                {
+                    lblStatus.Text =
+                        "Database unavailable. Click Refresh to retry.";
+                }
+            }
+            catch (Exception)
+            {
+                if (!IsDisposed && !Disposing)
+                {
+                    lblStatus.Text =
+                        "Unable to load dashboard statistics.";
+                }
+            }
+            finally
+            {
+                isLoading = false;
+
+                if (!IsDisposed && !Disposing)
+                {
+                    btnRefresh.Enabled = true;
+                    btnAddHardware.Enabled = true;
+                }
+            }
+        }
+
+        private async void btnDashboard_Click(
+            object sender, EventArgs e)
+        {
+            await LoadDashboardAsync();
+        }
+
+        private async void btnRefresh_Click(
+            object sender, EventArgs e)
+        {
+            await LoadDashboardAsync();
+        }
+
+        private async void btnAddHardware_Click(
+            object sender, EventArgs e)
+        {
+            using (Form1 hardwareForm = new Form1())
+            {
+                hardwareForm.Text = "Add Hardware Asset";
+
+                hardwareForm.StartPosition =
+                    FormStartPosition.CenterParent;
+
+                hardwareForm.ShowDialog(this);
+            }
+
+            // Refresh statistics after closing the hardware form
+            await LoadDashboardAsync();
+        }
+
+        private void btnExit_Click(object sender, EventArgs e)
+        {
+            DialogResult result = MessageBox.Show(
+                "Are you sure you want to exit?",
+                "Exit Application",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+
+            if (result == DialogResult.Yes)
+            {
+                Close();
+            }
+        }
+    }
+}

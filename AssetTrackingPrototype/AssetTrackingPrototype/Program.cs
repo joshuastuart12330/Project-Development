@@ -16,9 +16,20 @@ namespace AssetTrackingPrototype
 
             Application.SetCompatibleTextRenderingDefault(false);
 
+            if (!ValidateDatabaseConfiguration())
+                return;
+
+            RunApplication();
+        }
+
+        // Verify database configuration before showing login
+        private static bool ValidateDatabaseConfiguration()
+        {
             try
             {
                 DatabaseConfig.GetConnectionString();
+
+                return true;
             }
             catch (Exception ex) when (
                 ex is InvalidOperationException ||
@@ -34,43 +45,67 @@ namespace AssetTrackingPrototype
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
 
-                return;
+                return false;
             }
+        }
 
-            UserSession session;
-
-            // Require successful authentication
-            using (LoginForm loginForm = new LoginForm())
+        // Manage login, dashboard navigation and logout
+        private static void RunApplication()
+        {
+            while (true)
             {
-                if (loginForm.ShowDialog() != DialogResult.OK)
+                UserSession session;
+
+                // Create a fresh login form for every session
+                using (LoginForm loginForm = new LoginForm())
+                {
+                    if (loginForm.ShowDialog() != DialogResult.OK)
+                    {
+                        return;
+                    }
+
+                    session = loginForm.AuthenticatedUser;
+                }
+
+                if (session == null)
                     return;
 
-                session = loginForm.AuthenticatedUser;
-            }
+                SessionManager.StartSession(session);
 
-            if (session == null)
-                return;
+                DialogResult dashboardResult;
 
-            // Establish the authenticated session
-            SessionManager.StartSession(session);
-
-            try
-            {
-                if (session.IsAdministrator)
+                try
                 {
-                    Application.Run(
-                        new DashboardForm(session));
+                    if (session.IsAdministrator)
+                    {
+                        using (DashboardForm dashboard =
+                            new DashboardForm(session))
+                        {
+                            dashboardResult =
+                                dashboard.ShowDialog();
+                        }
+                    }
+                    else
+                    {
+                        using (EmployeeDashboardForm dashboard =
+                            new EmployeeDashboardForm(session))
+                        {
+                            dashboardResult =
+                                dashboard.ShowDialog();
+                        }
+                    }
                 }
-                else
+                finally
                 {
-                    Application.Run(
-                        new EmployeeDashboardForm(session));
+                    // Always clear the previous user session
+                    SessionManager.EndSession();
                 }
-            }
-            finally
-            {
-                // Clear session information when the application closes
-                SessionManager.EndSession();
+
+                // Return to login only when logout was requested
+                if (dashboardResult != DialogResult.Retry)
+                {
+                    return;
+                }
             }
         }
     }

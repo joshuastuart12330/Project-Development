@@ -3,6 +3,38 @@
   "WorkspaceRootPath": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|c:\\users\\joshu\\documents\\github\\project-development\\assettrackingprototype\\assettrackingprototype\\forms\\employeedashboardform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|solutionrelative:assettrackingprototype\\forms\\employeedashboardform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|c:\\users\\joshu\\documents\\github\\project-development\\assettrackingprototype\\assettrackingprototype\\forms\\dashboardform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|solutionrelative:assettrackingprototype\\forms\\dashboardform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|c:\\users\\joshu\\documents\\github\\project-development\\assettrackingprototype\\assettrackingprototype\\repositories\\employeeassetrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|solutionrelative:assettrackingprototype\\repositories\\employeeassetrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|c:\\users\\joshu\\documents\\github\\project-development\\assettrackingprototype\\assettrackingprototype\\repositories\\employeerespository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|solutionrelative:assettrackingprototype\\repositories\\employeerespository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|c:\\users\\joshu\\documents\\github\\project-development\\assettrackingprototype\\assettrackingprototype\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|solutionrelative:assettrackingprototype\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|c:\\users\\joshu\\documents\\github\\project-development\\assettrackingprototype\\assettrackingprototype\\forms\\employeedashboardform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|solutionrelative:assettrackingprototype\\forms\\employeedashboardform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|c:\\users\\joshu\\documents\\github\\project-development\\assettrackingprototype\\assettrackingprototype\\forms\\dashboardform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|solutionrelative:assettrackingprototype\\forms\\dashboardform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|c:\\users\\joshu\\documents\\github\\project-development\\assettrackingprototype\\assettrackingprototype\\security\\sessionmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|solutionrelative:assettrackingprototype\\security\\sessionmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|c:\\users\\joshu\\documents\\github\\project-development\\assettrackingprototype\\assettrackingprototype\\forms\\softwaremanagementform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|solutionrelative:assettrackingprototype\\forms\\softwaremanagementform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -17,14 +49,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|c:\\users\\joshu\\documents\\github\\project-development\\assettrackingprototype\\assettrackingprototype\\forms\\employeemanagementform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|solutionrelative:assettrackingprototype\\forms\\employeemanagementform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|c:\\users\\joshu\\documents\\github\\project-development\\assettrackingprototype\\assettrackingprototype\\forms\\employeedashboardform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|solutionrelative:assettrackingprototype\\forms\\employeedashboardform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|c:\\users\\joshu\\documents\\github\\project-development\\assettrackingprototype\\assettrackingprototype\\forms\\dashboardform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|solutionrelative:assettrackingprototype\\forms\\dashboardform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\assettrackingprototype\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -59,20 +83,12 @@
       "RelativeMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|solutionrelative:assettrackingprototype\\forms\\hardwaremanagementform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|c:\\users\\joshu\\documents\\github\\project-development\\assettrackingprototype\\assettrackingprototype\\forms\\dashboardform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|solutionrelative:assettrackingprototype\\forms\\dashboardform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|c:\\users\\joshu\\documents\\github\\project-development\\assettrackingprototype\\assettrackingprototype\\repositories\\hardwarerepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|solutionrelative:assettrackingprototype\\repositories\\hardwarerepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|c:\\users\\joshu\\documents\\github\\project-development\\assettrackingprototype\\assettrackingprototype\\repositories\\installationrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|solutionrelative:assettrackingprototype\\repositories\\installationrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|c:\\users\\joshu\\documents\\github\\project-development\\assettrackingprototype\\assettrackingprototype\\repositories\\employeerespository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|solutionrelative:assettrackingprototype\\repositories\\employeerespository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|c:\\users\\joshu\\documents\\github\\project-development\\assettrackingprototype\\assettrackingprototype\\repositories\\softwarerepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -83,32 +99,16 @@
       "RelativeMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|solutionrelative:assettrackingprototype\\repositories\\dashboardrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|c:\\users\\joshu\\documents\\github\\project-development\\assettrackingprototype\\assettrackingprototype\\repositories\\employeeassetrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|solutionrelative:assettrackingprototype\\repositories\\employeeassetrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|c:\\users\\joshu\\documents\\github\\project-development\\assettrackingprototype\\assettrackingprototype\\repositories\\authenticationrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|solutionrelative:assettrackingprototype\\repositories\\authenticationrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|c:\\users\\joshu\\documents\\github\\project-development\\assettrackingprototype\\assettrackingprototype\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|solutionrelative:assettrackingprototype\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|c:\\users\\joshu\\documents\\github\\project-development\\assettrackingprototype\\assettrackingprototype\\security\\authorisationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|solutionrelative:assettrackingprototype\\security\\authorisationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|c:\\users\\joshu\\documents\\github\\project-development\\assettrackingprototype\\assettrackingprototype\\security\\sessionmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|solutionrelative:assettrackingprototype\\security\\sessionmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|c:\\users\\joshu\\documents\\github\\project-development\\assettrackingprototype\\assettrackingprototype\\forms\\employeedashboardform.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|solutionrelative:assettrackingprototype\\forms\\employeedashboardform.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|c:\\users\\joshu\\documents\\github\\project-development\\assettrackingprototype\\assettrackingprototype\\forms\\employeedashboardform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|solutionrelative:assettrackingprototype\\forms\\employeedashboardform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
       "AbsoluteMoniker": "D:0:0:{AFF39176-33C0-456C-B595-A79C33ABCE10}|PasswordGenerator\\PasswordGenerator.csproj|c:\\users\\joshu\\documents\\github\\project-development\\assettrackingprototype\\passwordgenerator\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -238,40 +238,12 @@
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "EmployeeManagementForm.cs",
-              "DocumentMoniker": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\EmployeeManagementForm.cs",
-              "RelativeDocumentMoniker": "AssetTrackingPrototype\\Forms\\EmployeeManagementForm.cs",
-              "ToolTip": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\EmployeeManagementForm.cs*",
-              "RelativeToolTip": "AssetTrackingPrototype\\Forms\\EmployeeManagementForm.cs*",
-              "ViewState": "AgIAAHQAAAAAwG6hK5Hcv48AAAANAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-22T23:52:13.676Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "EmployeeForm.cs",
-              "DocumentMoniker": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\EmployeeForm.cs",
-              "RelativeDocumentMoniker": "AssetTrackingPrototype\\Forms\\EmployeeForm.cs",
-              "ToolTip": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\EmployeeForm.cs*",
-              "RelativeToolTip": "AssetTrackingPrototype\\Forms\\EmployeeForm.cs*",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAA4AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-23T00:09:51.716Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 8,
               "Title": "SoftwareManagementForm.cs",
               "DocumentMoniker": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\SoftwareManagementForm.cs",
               "RelativeDocumentMoniker": "AssetTrackingPrototype\\Forms\\SoftwareManagementForm.cs",
-              "ToolTip": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\SoftwareManagementForm.cs*",
-              "RelativeToolTip": "AssetTrackingPrototype\\Forms\\SoftwareManagementForm.cs*",
+              "ToolTip": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\SoftwareManagementForm.cs",
+              "RelativeToolTip": "AssetTrackingPrototype\\Forms\\SoftwareManagementForm.cs",
               "ViewState": "AgIAAIwAAAAAKJrpXofyv8QAAAAqAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-23T01:56:23.381Z",
@@ -280,26 +252,122 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "SoftwareForm.cs",
-              "DocumentMoniker": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\SoftwareForm.cs",
-              "RelativeDocumentMoniker": "AssetTrackingPrototype\\Forms\\SoftwareForm.cs",
-              "ToolTip": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\SoftwareForm.cs*",
-              "RelativeToolTip": "AssetTrackingPrototype\\Forms\\SoftwareForm.cs*",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAACEAAAA4AAAAAAAAAA==",
+              "DocumentIndex": 1,
+              "Title": "DashboardForm.cs",
+              "DocumentMoniker": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\DashboardForm.cs",
+              "RelativeDocumentMoniker": "AssetTrackingPrototype\\Forms\\DashboardForm.cs",
+              "ToolTip": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\DashboardForm.cs",
+              "RelativeToolTip": "AssetTrackingPrototype\\Forms\\DashboardForm.cs",
+              "ViewState": "AgIAADIAAAAAAAAAAAASwFoAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-23T02:19:17.733Z",
+              "WhenOpened": "2026-12-22T21:31:38.326Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 0,
+              "Title": "EmployeeDashboardForm.cs",
+              "DocumentMoniker": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\EmployeeDashboardForm.cs",
+              "RelativeDocumentMoniker": "AssetTrackingPrototype\\Forms\\EmployeeDashboardForm.cs",
+              "ToolTip": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\EmployeeDashboardForm.cs",
+              "RelativeToolTip": "AssetTrackingPrototype\\Forms\\EmployeeDashboardForm.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAAhwDgAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-23T04:30:20.533Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "SessionManager.cs",
+              "DocumentMoniker": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Security\\SessionManager.cs",
+              "RelativeDocumentMoniker": "AssetTrackingPrototype\\Security\\SessionManager.cs",
+              "ToolTip": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Security\\SessionManager.cs",
+              "RelativeToolTip": "AssetTrackingPrototype\\Security\\SessionManager.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-23T04:42:32.259Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "DashboardForm.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\DashboardForm.cs",
+              "RelativeDocumentMoniker": "AssetTrackingPrototype\\Forms\\DashboardForm.cs",
+              "ToolTip": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\DashboardForm.cs [Design]",
+              "RelativeToolTip": "AssetTrackingPrototype\\Forms\\DashboardForm.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-22T21:30:42.821Z",
+              "EditorCaption": " [Design]",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "EmployeeDashboardForm.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\EmployeeDashboardForm.cs",
+              "RelativeDocumentMoniker": "AssetTrackingPrototype\\Forms\\EmployeeDashboardForm.cs",
+              "ToolTip": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\EmployeeDashboardForm.cs [Design]",
+              "RelativeToolTip": "AssetTrackingPrototype\\Forms\\EmployeeDashboardForm.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-23T04:10:05.888Z",
+              "EditorCaption": " [Design]",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Program.cs",
+              "RelativeDocumentMoniker": "AssetTrackingPrototype\\Program.cs",
+              "ToolTip": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Program.cs",
+              "RelativeToolTip": "AssetTrackingPrototype\\Program.cs",
+              "ViewState": "AgIAADAAAAAAAAAAAAAwwG8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-22T22:15:49.176Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "EmployeeRespository.cs",
+              "DocumentMoniker": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Repositories\\EmployeeRespository.cs",
+              "RelativeDocumentMoniker": "AssetTrackingPrototype\\Repositories\\EmployeeRespository.cs",
+              "ToolTip": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Repositories\\EmployeeRespository.cs",
+              "RelativeToolTip": "AssetTrackingPrototype\\Repositories\\EmployeeRespository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACwAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-22T23:35:02.967Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "EmployeeAssetRepository.cs",
+              "DocumentMoniker": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Repositories\\EmployeeAssetRepository.cs",
+              "RelativeDocumentMoniker": "AssetTrackingPrototype\\Repositories\\EmployeeAssetRepository.cs",
+              "ToolTip": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Repositories\\EmployeeAssetRepository.cs",
+              "RelativeToolTip": "AssetTrackingPrototype\\Repositories\\EmployeeAssetRepository.cs",
+              "ViewState": "AgIAAEMAAACAC9P3GhYmwGsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-23T04:09:17.753Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
               "Title": "InstallationManagementForm.cs",
               "DocumentMoniker": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\InstallationManagementForm.cs",
               "RelativeDocumentMoniker": "AssetTrackingPrototype\\Forms\\InstallationManagementForm.cs",
-              "ToolTip": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\InstallationManagementForm.cs*",
-              "RelativeToolTip": "AssetTrackingPrototype\\Forms\\InstallationManagementForm.cs*",
+              "ToolTip": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\InstallationManagementForm.cs",
+              "RelativeToolTip": "AssetTrackingPrototype\\Forms\\InstallationManagementForm.cs",
               "ViewState": "AgIAAE0BAADA+skYH54ewG8BAAANAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-23T02:44:54.23Z",
@@ -308,26 +376,12 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "InstallationForm.cs",
-              "DocumentMoniker": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\InstallationForm.cs",
-              "RelativeDocumentMoniker": "AssetTrackingPrototype\\Forms\\InstallationForm.cs",
-              "ToolTip": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\InstallationForm.cs*",
-              "RelativeToolTip": "AssetTrackingPrototype\\Forms\\InstallationForm.cs*",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAAA4AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-23T02:54:20.928Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 10,
               "Title": "HardwareManagementForm.cs",
               "DocumentMoniker": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\HardwareManagementForm.cs",
               "RelativeDocumentMoniker": "AssetTrackingPrototype\\Forms\\HardwareManagementForm.cs",
-              "ToolTip": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\HardwareManagementForm.cs*",
-              "RelativeToolTip": "AssetTrackingPrototype\\Forms\\HardwareManagementForm.cs*",
+              "ToolTip": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\HardwareManagementForm.cs",
+              "RelativeToolTip": "AssetTrackingPrototype\\Forms\\HardwareManagementForm.cs",
               "ViewState": "AgIAALUAAADg/APltsEtwMsAAAANAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-22T22:42:27.542Z",
@@ -336,26 +390,26 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "DashboardForm.cs",
-              "DocumentMoniker": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\DashboardForm.cs",
-              "RelativeDocumentMoniker": "AssetTrackingPrototype\\Forms\\DashboardForm.cs",
-              "ToolTip": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\DashboardForm.cs*",
-              "RelativeToolTip": "AssetTrackingPrototype\\Forms\\DashboardForm.cs*",
-              "ViewState": "AgIAAFsAAAAAhA9euyQNwIoAAAANAAAAAAAAAA==",
+              "DocumentIndex": 11,
+              "Title": "EmployeeManagementForm.cs",
+              "DocumentMoniker": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\EmployeeManagementForm.cs",
+              "RelativeDocumentMoniker": "AssetTrackingPrototype\\Forms\\EmployeeManagementForm.cs",
+              "ToolTip": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\EmployeeManagementForm.cs",
+              "RelativeToolTip": "AssetTrackingPrototype\\Forms\\EmployeeManagementForm.cs",
+              "ViewState": "AgIAAHQAAAAAwG6hK5Hcv48AAAANAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-22T21:31:38.326Z",
+              "WhenOpened": "2026-12-22T23:52:13.676Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 12,
               "Title": "Form1.cs",
               "DocumentMoniker": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Form1.cs",
               "RelativeDocumentMoniker": "AssetTrackingPrototype\\Form1.cs",
-              "ToolTip": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Form1.cs*",
-              "RelativeToolTip": "AssetTrackingPrototype\\Form1.cs*",
+              "ToolTip": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Form1.cs",
+              "RelativeToolTip": "AssetTrackingPrototype\\Form1.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAACYAAAAjAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-22T20:34:48.048Z",
@@ -364,26 +418,54 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "EmployeeDashboardForm.cs",
-              "DocumentMoniker": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\EmployeeDashboardForm.cs",
-              "RelativeDocumentMoniker": "AssetTrackingPrototype\\Forms\\EmployeeDashboardForm.cs",
-              "ToolTip": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\EmployeeDashboardForm.cs*",
-              "RelativeToolTip": "AssetTrackingPrototype\\Forms\\EmployeeDashboardForm.cs*",
-              "ViewState": "AgIAAHcAAAAAAAAAAAAowJcAAAANAAAAAAAAAA==",
+              "DocumentIndex": 13,
+              "Title": "EmployeeForm.cs",
+              "DocumentMoniker": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\EmployeeForm.cs",
+              "RelativeDocumentMoniker": "AssetTrackingPrototype\\Forms\\EmployeeForm.cs",
+              "ToolTip": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\EmployeeForm.cs",
+              "RelativeToolTip": "AssetTrackingPrototype\\Forms\\EmployeeForm.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAA4AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-23T04:30:20.533Z",
+              "WhenOpened": "2026-12-23T00:09:51.716Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 14,
+              "Title": "SoftwareForm.cs",
+              "DocumentMoniker": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\SoftwareForm.cs",
+              "RelativeDocumentMoniker": "AssetTrackingPrototype\\Forms\\SoftwareForm.cs",
+              "ToolTip": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\SoftwareForm.cs",
+              "RelativeToolTip": "AssetTrackingPrototype\\Forms\\SoftwareForm.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACEAAAA4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-23T02:19:17.733Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "InstallationForm.cs",
+              "DocumentMoniker": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\InstallationForm.cs",
+              "RelativeDocumentMoniker": "AssetTrackingPrototype\\Forms\\InstallationForm.cs",
+              "ToolTip": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\InstallationForm.cs",
+              "RelativeToolTip": "AssetTrackingPrototype\\Forms\\InstallationForm.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAAA4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-23T02:54:20.928Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
               "Title": "SoftwareManagementForm.cs [Design]",
               "DocumentMoniker": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\SoftwareManagementForm.cs",
               "RelativeDocumentMoniker": "AssetTrackingPrototype\\Forms\\SoftwareManagementForm.cs",
-              "ToolTip": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\SoftwareManagementForm.cs [Design]*",
-              "RelativeToolTip": "AssetTrackingPrototype\\Forms\\SoftwareManagementForm.cs [Design]*",
+              "ToolTip": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\SoftwareManagementForm.cs [Design]",
+              "RelativeToolTip": "AssetTrackingPrototype\\Forms\\SoftwareManagementForm.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-23T01:42:55.487Z",
               "EditorCaption": " [Design]",
@@ -391,12 +473,12 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 17,
               "Title": "EmployeeManagementForm.cs [Design]",
               "DocumentMoniker": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\EmployeeManagementForm.cs",
               "RelativeDocumentMoniker": "AssetTrackingPrototype\\Forms\\EmployeeManagementForm.cs",
-              "ToolTip": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\EmployeeManagementForm.cs [Design]*",
-              "RelativeToolTip": "AssetTrackingPrototype\\Forms\\EmployeeManagementForm.cs [Design]*",
+              "ToolTip": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\EmployeeManagementForm.cs [Design]",
+              "RelativeToolTip": "AssetTrackingPrototype\\Forms\\EmployeeManagementForm.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-22T23:35:40.389Z",
               "EditorCaption": " [Design]",
@@ -404,12 +486,12 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 18,
               "Title": "Form1.cs [Design]",
               "DocumentMoniker": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Form1.cs",
               "RelativeDocumentMoniker": "AssetTrackingPrototype\\Form1.cs",
-              "ToolTip": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Form1.cs [Design]*",
-              "RelativeToolTip": "AssetTrackingPrototype\\Form1.cs [Design]*",
+              "ToolTip": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Form1.cs [Design]",
+              "RelativeToolTip": "AssetTrackingPrototype\\Form1.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-22T19:40:09.431Z",
               "EditorCaption": " [Design]",
@@ -417,12 +499,12 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 19,
               "Title": "HardwareManagementForm.cs [Design]",
               "DocumentMoniker": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\HardwareManagementForm.cs",
               "RelativeDocumentMoniker": "AssetTrackingPrototype\\Forms\\HardwareManagementForm.cs",
-              "ToolTip": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\HardwareManagementForm.cs [Design]*",
-              "RelativeToolTip": "AssetTrackingPrototype\\Forms\\HardwareManagementForm.cs [Design]*",
+              "ToolTip": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\HardwareManagementForm.cs [Design]",
+              "RelativeToolTip": "AssetTrackingPrototype\\Forms\\HardwareManagementForm.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-22T22:25:51.474Z",
               "EditorCaption": " [Design]",
@@ -430,20 +512,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
-              "Title": "DashboardForm.cs [Design]",
-              "DocumentMoniker": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\DashboardForm.cs",
-              "RelativeDocumentMoniker": "AssetTrackingPrototype\\Forms\\DashboardForm.cs",
-              "ToolTip": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\DashboardForm.cs [Design]*",
-              "RelativeToolTip": "AssetTrackingPrototype\\Forms\\DashboardForm.cs [Design]*",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-22T21:30:42.821Z",
-              "EditorCaption": " [Design]",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 15,
+              "DocumentIndex": 20,
               "Title": "HardwareRepository.cs",
               "DocumentMoniker": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Repositories\\HardwareRepository.cs",
               "RelativeDocumentMoniker": "AssetTrackingPrototype\\Repositories\\HardwareRepository.cs",
@@ -457,7 +526,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 21,
               "Title": "InstallationRepository.cs",
               "DocumentMoniker": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Repositories\\InstallationRepository.cs",
               "RelativeDocumentMoniker": "AssetTrackingPrototype\\Repositories\\InstallationRepository.cs",
@@ -471,21 +540,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
-              "Title": "EmployeeRespository.cs",
-              "DocumentMoniker": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Repositories\\EmployeeRespository.cs",
-              "RelativeDocumentMoniker": "AssetTrackingPrototype\\Repositories\\EmployeeRespository.cs",
-              "ToolTip": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Repositories\\EmployeeRespository.cs",
-              "RelativeToolTip": "AssetTrackingPrototype\\Repositories\\EmployeeRespository.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAACMAAAANAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-22T23:35:02.967Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 18,
+              "DocumentIndex": 22,
               "Title": "SoftwareRepository.cs",
               "DocumentMoniker": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Repositories\\SoftwareRepository.cs",
               "RelativeDocumentMoniker": "AssetTrackingPrototype\\Repositories\\SoftwareRepository.cs",
@@ -499,7 +554,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 19,
+              "DocumentIndex": 23,
               "Title": "DashboardRepository.cs",
               "DocumentMoniker": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Repositories\\DashboardRepository.cs",
               "RelativeDocumentMoniker": "AssetTrackingPrototype\\Repositories\\DashboardRepository.cs",
@@ -513,21 +568,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 20,
-              "Title": "EmployeeAssetRepository.cs",
-              "DocumentMoniker": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Repositories\\EmployeeAssetRepository.cs",
-              "RelativeDocumentMoniker": "AssetTrackingPrototype\\Repositories\\EmployeeAssetRepository.cs",
-              "ToolTip": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Repositories\\EmployeeAssetRepository.cs",
-              "RelativeToolTip": "AssetTrackingPrototype\\Repositories\\EmployeeAssetRepository.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAGAAAAAVAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-23T04:09:17.753Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 21,
+              "DocumentIndex": 24,
               "Title": "AuthenticationRepository.cs",
               "DocumentMoniker": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Repositories\\AuthenticationRepository.cs",
               "RelativeDocumentMoniker": "AssetTrackingPrototype\\Repositories\\AuthenticationRepository.cs",
@@ -541,21 +582,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 22,
-              "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Program.cs",
-              "RelativeDocumentMoniker": "AssetTrackingPrototype\\Program.cs",
-              "ToolTip": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Program.cs",
-              "RelativeToolTip": "AssetTrackingPrototype\\Program.cs",
-              "ViewState": "AgIAABAAAAAAAAAAAAAgwD8AAAAUAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-22T22:15:49.176Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 23,
+              "DocumentIndex": 25,
               "Title": "AuthorisationService.cs",
               "DocumentMoniker": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Security\\AuthorisationService.cs",
               "RelativeDocumentMoniker": "AssetTrackingPrototype\\Security\\AuthorisationService.cs",
@@ -569,21 +596,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 24,
-              "Title": "SessionManager.cs",
-              "DocumentMoniker": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Security\\SessionManager.cs",
-              "RelativeDocumentMoniker": "AssetTrackingPrototype\\Security\\SessionManager.cs",
-              "ToolTip": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Security\\SessionManager.cs",
-              "RelativeToolTip": "AssetTrackingPrototype\\Security\\SessionManager.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAACwAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-23T04:42:32.259Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 25,
+              "DocumentIndex": 26,
               "Title": "EmployeeDashboardForm.Designer.cs",
               "DocumentMoniker": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\EmployeeDashboardForm.Designer.cs",
               "RelativeDocumentMoniker": "AssetTrackingPrototype\\Forms\\EmployeeDashboardForm.Designer.cs",
@@ -607,19 +620,6 @@
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-23T03:55:01.398Z",
               "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 26,
-              "Title": "EmployeeDashboardForm.cs [Design]",
-              "DocumentMoniker": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\EmployeeDashboardForm.cs",
-              "RelativeDocumentMoniker": "AssetTrackingPrototype\\Forms\\EmployeeDashboardForm.cs",
-              "ToolTip": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\EmployeeDashboardForm.cs [Design]*",
-              "RelativeToolTip": "AssetTrackingPrototype\\Forms\\EmployeeDashboardForm.cs [Design]*",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-23T04:10:05.888Z",
-              "EditorCaption": " [Design]",
               "OwnerCaption": "%2"
             },
             {
@@ -771,8 +771,8 @@
               "Title": "InstallationManagementForm.cs [Design]",
               "DocumentMoniker": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\InstallationManagementForm.cs",
               "RelativeDocumentMoniker": "AssetTrackingPrototype\\Forms\\InstallationManagementForm.cs",
-              "ToolTip": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\InstallationManagementForm.cs [Design]*",
-              "RelativeToolTip": "AssetTrackingPrototype\\Forms\\InstallationManagementForm.cs [Design]*",
+              "ToolTip": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\InstallationManagementForm.cs [Design]",
+              "RelativeToolTip": "AssetTrackingPrototype\\Forms\\InstallationManagementForm.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-23T02:35:36.314Z",
               "EditorCaption": " [Design]",
@@ -784,8 +784,8 @@
               "Title": "InstallationForm.cs [Design]",
               "DocumentMoniker": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\InstallationForm.cs",
               "RelativeDocumentMoniker": "AssetTrackingPrototype\\Forms\\InstallationForm.cs",
-              "ToolTip": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\InstallationForm.cs [Design]*",
-              "RelativeToolTip": "AssetTrackingPrototype\\Forms\\InstallationForm.cs [Design]*",
+              "ToolTip": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\InstallationForm.cs [Design]",
+              "RelativeToolTip": "AssetTrackingPrototype\\Forms\\InstallationForm.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-23T02:46:31.382Z",
               "EditorCaption": " [Design]",
@@ -811,8 +811,8 @@
               "Title": "SoftwareForm.cs [Design]",
               "DocumentMoniker": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\SoftwareForm.cs",
               "RelativeDocumentMoniker": "AssetTrackingPrototype\\Forms\\SoftwareForm.cs",
-              "ToolTip": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\SoftwareForm.cs [Design]*",
-              "RelativeToolTip": "AssetTrackingPrototype\\Forms\\SoftwareForm.cs [Design]*",
+              "ToolTip": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\SoftwareForm.cs [Design]",
+              "RelativeToolTip": "AssetTrackingPrototype\\Forms\\SoftwareForm.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-23T02:06:30.664Z",
               "EditorCaption": " [Design]",
@@ -838,8 +838,8 @@
               "Title": "EmployeeForm.cs [Design]",
               "DocumentMoniker": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\EmployeeForm.cs",
               "RelativeDocumentMoniker": "AssetTrackingPrototype\\Forms\\EmployeeForm.cs",
-              "ToolTip": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\EmployeeForm.cs [Design]*",
-              "RelativeToolTip": "AssetTrackingPrototype\\Forms\\EmployeeForm.cs [Design]*",
+              "ToolTip": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\EmployeeForm.cs [Design]",
+              "RelativeToolTip": "AssetTrackingPrototype\\Forms\\EmployeeForm.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-22T23:59:53.656Z",
               "EditorCaption": " [Design]",

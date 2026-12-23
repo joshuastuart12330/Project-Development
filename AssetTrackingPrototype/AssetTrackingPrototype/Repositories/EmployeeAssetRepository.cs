@@ -72,11 +72,32 @@ namespace AssetTrackingPrototype.Repositories
         private async Task<DataTable> ExecuteAssetQueryAsync(
             string query)
         {
+            UserSession activeSession =AuthorisationService.RequireAuthenticatedUser();
+
+            if (!ReferenceEquals(activeSession, currentUser))
+            {
+                throw new UnauthorizedAccessException(
+                    "The current session is no longer valid.");
+            }
+            const string accountCheck = @"
+                    IF NOT EXISTS
+                    (
+                        SELECT 1
+                        FROM dbo.UserAccounts
+
+                        WHERE UserAccountID = @UserAccountID
+                        AND EmployeeID = @EmployeeID
+                        AND IsActive = 1
+                    )
+                    BEGIN
+                        THROW 51002, 'User account is inactive.', 1;
+                    END;
+                ";
             using (SqlConnection connection =
                 new SqlConnection(connectionString))
             {
                 using (SqlCommand command =
-                    new SqlCommand(query, connection))
+                    new SqlCommand(accountCheck + Environment.NewLine + query,connection))
                 {
                     command.CommandTimeout = 15;
 

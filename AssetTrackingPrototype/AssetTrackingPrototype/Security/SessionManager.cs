@@ -10,6 +10,12 @@ namespace AssetTrackingPrototype.Security
             private set;
         }
 
+        public static DateTime? LoginTime
+        {
+            get;
+            private set;
+        }
+
         public static bool IsAuthenticated
         {
             get
@@ -18,7 +24,7 @@ namespace AssetTrackingPrototype.Security
             }
         }
 
-        // Store the authenticated session
+        // Establish an authenticated user session
         internal static void StartSession(UserSession session)
         {
             if (session == null)
@@ -30,16 +36,20 @@ namespace AssetTrackingPrototype.Security
             if (IsAuthenticated)
             {
                 throw new InvalidOperationException(
-                    "A session is already active.");
+                    "A user session is already active.");
             }
 
             CurrentUser = session;
+
+            LoginTime = DateTime.UtcNow;
         }
 
-        // Remove the current session
+        // Remove authenticated session information
         public static void EndSession()
         {
             CurrentUser = null;
+
+            LoginTime = null;
         }
     }
 }

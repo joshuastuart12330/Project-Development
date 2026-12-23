@@ -29,19 +29,19 @@
         private void InitializeComponent()
         {
             this.pnlSidebar = new System.Windows.Forms.Panel();
-            this.lblCompany = new System.Windows.Forms.Label();
-            this.btnMyAssets = new System.Windows.Forms.Button();
-            this.btnRefresh = new System.Windows.Forms.Button();
             this.btnExit = new System.Windows.Forms.Button();
+            this.btnRefresh = new System.Windows.Forms.Button();
+            this.btnMyAssets = new System.Windows.Forms.Button();
+            this.lblCompany = new System.Windows.Forms.Label();
             this.lblTitle = new System.Windows.Forms.Label();
             this.lblWelcome = new System.Windows.Forms.Label();
             this.lblDepartment = new System.Windows.Forms.Label();
             this.pnlHardware = new System.Windows.Forms.Panel();
-            this.pnlSoftware = new System.Windows.Forms.Panel();
-            this.lblHardwareTitle = new System.Windows.Forms.Label();
             this.lblHardwareCount = new System.Windows.Forms.Label();
-            this.lblSoftwareTitle = new System.Windows.Forms.Label();
+            this.lblHardwareTitle = new System.Windows.Forms.Label();
+            this.pnlSoftware = new System.Windows.Forms.Panel();
             this.lblSoftwareCount = new System.Windows.Forms.Label();
+            this.lblSoftwareTitle = new System.Windows.Forms.Label();
             this.lblHardwareHeading = new System.Windows.Forms.Label();
             this.dgvMyHardware = new System.Windows.Forms.DataGridView();
             this.lblSoftwareHeading = new System.Windows.Forms.Label();
@@ -68,35 +68,22 @@
             this.pnlSidebar.Size = new System.Drawing.Size(230, 741);
             this.pnlSidebar.TabIndex = 0;
             // 
-            // lblCompany
+            // btnExit
             // 
-            this.lblCompany.AutoSize = true;
-            this.lblCompany.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold);
-            this.lblCompany.ForeColor = System.Drawing.Color.White;
-            this.lblCompany.Location = new System.Drawing.Point(15, 25);
-            this.lblCompany.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
-            this.lblCompany.Name = "lblCompany";
-            this.lblCompany.Size = new System.Drawing.Size(156, 32);
-            this.lblCompany.TabIndex = 0;
-            this.lblCompany.Text = "ScottishGlen";
-            // 
-            // btnMyAssets
-            // 
-            this.btnMyAssets.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(120)))), ((int)(((byte)(160)))));
-            this.btnMyAssets.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnMyAssets.FlatAppearance.BorderSize = 0;
-            this.btnMyAssets.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnMyAssets.Font = new System.Drawing.Font("Segoe UI", 11F);
-            this.btnMyAssets.ForeColor = System.Drawing.Color.White;
-            this.btnMyAssets.Location = new System.Drawing.Point(10, 100);
-            this.btnMyAssets.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
-            this.btnMyAssets.Name = "btnMyAssets";
-            this.btnMyAssets.Padding = new System.Windows.Forms.Padding(16, 0, 0, 0);
-            this.btnMyAssets.Size = new System.Drawing.Size(210, 45);
-            this.btnMyAssets.TabIndex = 1;
-            this.btnMyAssets.Text = "My Assets";
-            this.btnMyAssets.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnMyAssets.UseVisualStyleBackColor = false;
+            this.btnExit.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnExit.FlatAppearance.BorderSize = 0;
+            this.btnExit.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnExit.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.btnExit.ForeColor = System.Drawing.Color.White;
+            this.btnExit.Location = new System.Drawing.Point(10, 210);
+            this.btnExit.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
+            this.btnExit.Name = "btnExit";
+            this.btnExit.Padding = new System.Windows.Forms.Padding(16, 0, 0, 0);
+            this.btnExit.Size = new System.Drawing.Size(210, 45);
+            this.btnExit.TabIndex = 3;
+            this.btnExit.Text = "Logout";
+            this.btnExit.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnExit.UseVisualStyleBackColor = true;
             // 
             // btnRefresh
             // 
@@ -116,22 +103,35 @@
             this.btnRefresh.UseVisualStyleBackColor = true;
             this.btnRefresh.Click += new System.EventHandler(this.btnRefresh_Click);
             // 
-            // btnExit
+            // btnMyAssets
             // 
-            this.btnExit.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnExit.FlatAppearance.BorderSize = 0;
-            this.btnExit.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnExit.Font = new System.Drawing.Font("Segoe UI", 11F);
-            this.btnExit.ForeColor = System.Drawing.Color.White;
-            this.btnExit.Location = new System.Drawing.Point(10, 210);
-            this.btnExit.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
-            this.btnExit.Name = "btnExit";
-            this.btnExit.Padding = new System.Windows.Forms.Padding(16, 0, 0, 0);
-            this.btnExit.Size = new System.Drawing.Size(210, 45);
-            this.btnExit.TabIndex = 3;
-            this.btnExit.Text = "Exit";
-            this.btnExit.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnExit.UseVisualStyleBackColor = true;
+            this.btnMyAssets.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(120)))), ((int)(((byte)(160)))));
+            this.btnMyAssets.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnMyAssets.FlatAppearance.BorderSize = 0;
+            this.btnMyAssets.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnMyAssets.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.btnMyAssets.ForeColor = System.Drawing.Color.White;
+            this.btnMyAssets.Location = new System.Drawing.Point(10, 100);
+            this.btnMyAssets.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
+            this.btnMyAssets.Name = "btnMyAssets";
+            this.btnMyAssets.Padding = new System.Windows.Forms.Padding(16, 0, 0, 0);
+            this.btnMyAssets.Size = new System.Drawing.Size(210, 45);
+            this.btnMyAssets.TabIndex = 1;
+            this.btnMyAssets.Text = "My Assets";
+            this.btnMyAssets.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnMyAssets.UseVisualStyleBackColor = false;
+            // 
+            // lblCompany
+            // 
+            this.lblCompany.AutoSize = true;
+            this.lblCompany.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold);
+            this.lblCompany.ForeColor = System.Drawing.Color.White;
+            this.lblCompany.Location = new System.Drawing.Point(15, 25);
+            this.lblCompany.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
+            this.lblCompany.Name = "lblCompany";
+            this.lblCompany.Size = new System.Drawing.Size(156, 32);
+            this.lblCompany.TabIndex = 0;
+            this.lblCompany.Text = "ScottishGlen";
             // 
             // lblTitle
             // 
@@ -179,16 +179,17 @@
             this.pnlHardware.Size = new System.Drawing.Size(400, 100);
             this.pnlHardware.TabIndex = 4;
             // 
-            // pnlSoftware
+            // lblHardwareCount
             // 
-            this.pnlSoftware.BackColor = System.Drawing.Color.White;
-            this.pnlSoftware.Controls.Add(this.lblSoftwareCount);
-            this.pnlSoftware.Controls.Add(this.lblSoftwareTitle);
-            this.pnlSoftware.Location = new System.Drawing.Point(685, 140);
-            this.pnlSoftware.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
-            this.pnlSoftware.Name = "pnlSoftware";
-            this.pnlSoftware.Size = new System.Drawing.Size(400, 100);
-            this.pnlSoftware.TabIndex = 5;
+            this.lblHardwareCount.AutoSize = true;
+            this.lblHardwareCount.Font = new System.Drawing.Font("Segoe UI", 26F, System.Drawing.FontStyle.Bold);
+            this.lblHardwareCount.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(120)))), ((int)(((byte)(160)))));
+            this.lblHardwareCount.Location = new System.Drawing.Point(24, 51);
+            this.lblHardwareCount.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
+            this.lblHardwareCount.Name = "lblHardwareCount";
+            this.lblHardwareCount.Size = new System.Drawing.Size(120, 47);
+            this.lblHardwareCount.TabIndex = 7;
+            this.lblHardwareCount.Text = "label1";
             // 
             // lblHardwareTitle
             // 
@@ -202,29 +203,16 @@
             this.lblHardwareTitle.TabIndex = 6;
             this.lblHardwareTitle.Text = "Assigned Hardware";
             // 
-            // lblHardwareCount
+            // pnlSoftware
             // 
-            this.lblHardwareCount.AutoSize = true;
-            this.lblHardwareCount.Font = new System.Drawing.Font("Segoe UI", 26F, System.Drawing.FontStyle.Bold);
-            this.lblHardwareCount.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(120)))), ((int)(((byte)(160)))));
-            this.lblHardwareCount.Location = new System.Drawing.Point(24, 51);
-            this.lblHardwareCount.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
-            this.lblHardwareCount.Name = "lblHardwareCount";
-            this.lblHardwareCount.Size = new System.Drawing.Size(120, 47);
-            this.lblHardwareCount.TabIndex = 7;
-            this.lblHardwareCount.Text = "label1";
-            // 
-            // lblSoftwareTitle
-            // 
-            this.lblSoftwareTitle.AutoSize = true;
-            this.lblSoftwareTitle.Font = new System.Drawing.Font("Segoe UI", 11F);
-            this.lblSoftwareTitle.ForeColor = System.Drawing.Color.DimGray;
-            this.lblSoftwareTitle.Location = new System.Drawing.Point(24, 15);
-            this.lblSoftwareTitle.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
-            this.lblSoftwareTitle.Name = "lblSoftwareTitle";
-            this.lblSoftwareTitle.Size = new System.Drawing.Size(132, 20);
-            this.lblSoftwareTitle.TabIndex = 0;
-            this.lblSoftwareTitle.Text = "Assigned Software";
+            this.pnlSoftware.BackColor = System.Drawing.Color.White;
+            this.pnlSoftware.Controls.Add(this.lblSoftwareCount);
+            this.pnlSoftware.Controls.Add(this.lblSoftwareTitle);
+            this.pnlSoftware.Location = new System.Drawing.Point(685, 140);
+            this.pnlSoftware.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
+            this.pnlSoftware.Name = "pnlSoftware";
+            this.pnlSoftware.Size = new System.Drawing.Size(400, 100);
+            this.pnlSoftware.TabIndex = 5;
             // 
             // lblSoftwareCount
             // 
@@ -237,6 +225,18 @@
             this.lblSoftwareCount.Size = new System.Drawing.Size(120, 47);
             this.lblSoftwareCount.TabIndex = 1;
             this.lblSoftwareCount.Text = "label1";
+            // 
+            // lblSoftwareTitle
+            // 
+            this.lblSoftwareTitle.AutoSize = true;
+            this.lblSoftwareTitle.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.lblSoftwareTitle.ForeColor = System.Drawing.Color.DimGray;
+            this.lblSoftwareTitle.Location = new System.Drawing.Point(24, 15);
+            this.lblSoftwareTitle.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
+            this.lblSoftwareTitle.Name = "lblSoftwareTitle";
+            this.lblSoftwareTitle.Size = new System.Drawing.Size(132, 20);
+            this.lblSoftwareTitle.TabIndex = 0;
+            this.lblSoftwareTitle.Text = "Assigned Software";
             // 
             // lblHardwareHeading
             // 
@@ -330,7 +330,7 @@
             this.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold);
             this.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(24)))), ((int)(((byte)(39)))), ((int)(((byte)(58)))));
             this.Location = new System.Drawing.Point(265, 490);
-            this.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.Margin = new System.Windows.Forms.Padding(6);
             this.MinimumSize = new System.Drawing.Size(1100, 750);
             this.Name = "EmployeeDashboardForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;

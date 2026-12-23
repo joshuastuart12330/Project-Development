@@ -47,8 +47,15 @@ namespace AssetTrackingPrototype.Forms
             lblWelcome.Text =
                 "Welcome, " + currentUser.FullName;
 
+            string loginTime = SessionManager.LoginTime?
+    .ToLocalTime()
+    .ToString("HH:mm") ?? "";
+
             lblDepartment.Text =
-                "Department: " + currentUser.DepartmentName;
+                "Department: " +
+                currentUser.DepartmentName +
+                " | Login: " +
+                loginTime;
 
             await LoadMyAssetsAsync();
         }
@@ -137,15 +144,34 @@ namespace AssetTrackingPrototype.Forms
                             "dd/MM/yyyy HH:mm:ss");
                 }
             }
-            catch (SqlException ex) when (ex.Number == 51001)
+            catch (UnauthorizedAccessException)
             {
                 if (!IsDisposed && !Disposing)
                 {
                     MessageBox.Show(
-                        "You no longer have permission to perform this action.",
-                        "Access Denied",
+                        "Your session is no longer valid. " +
+                        "Please sign in again.",
+                        "Session Expired",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Warning);
+
+                    DialogResult = DialogResult.Retry;
+
+                    Close();
+                }
+            }
+            catch (SqlException ex) when (ex.Number == 51002)
+            {
+                if (!IsDisposed && !Disposing)
+                {
+                    MessageBox.Show(
+                        "Your account is no longer active. " +
+                        "Please contact IT.",
+                        "Account Disabled",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+
+                    DialogResult = DialogResult.Retry;
 
                     Close();
                 }
@@ -233,20 +259,21 @@ namespace AssetTrackingPrototype.Forms
             await LoadMyAssetsAsync();
         }
 
-        private void btnExit_Click(
-            object sender, EventArgs e)
+        private void btnExit_Click(object sender, EventArgs e)
         {
             DialogResult confirmation = MessageBox.Show(
-                "Are you sure you want to exit?",
-                "Exit Application",
+                "Are you sure you want to log out?",
+                "Confirm Logout",
                 MessageBoxButtons.YesNo,
                 MessageBoxIcon.Question,
                 MessageBoxDefaultButton.Button2);
 
             if (confirmation == DialogResult.Yes)
             {
+                DialogResult = DialogResult.Retry;
+
                 Close();
             }
         }
     }
-}
+}    

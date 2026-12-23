@@ -77,10 +77,15 @@ namespace AssetTrackingPrototype.Forms
 
         private async void DashboardForm_Shown(object sender, EventArgs e)
         {
+            string loginTime = SessionManager.LoginTime?
+    .ToLocalTime()
+    .ToString("HH:mm") ?? "";
+
             lblSubtitle.Text =
                 "Signed in as " +
                 currentUser.FullName +
-                " | IT Administrator";
+                " | IT Administrator | Login: " +
+                loginTime;
 
             await LoadDashboardAsync();
         }
@@ -132,7 +137,7 @@ namespace AssetTrackingPrototype.Forms
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Warning);
 
-                    SessionManager.EndSession();
+                    DialogResult = DialogResult.Retry;
 
                     Close();
                 }
@@ -221,14 +226,17 @@ namespace AssetTrackingPrototype.Forms
 
         private void btnExit_Click(object sender, EventArgs e)
         {
-            DialogResult result = MessageBox.Show(
-                "Are you sure you want to exit?",
-                "Exit Application",
+            DialogResult confirmation = MessageBox.Show(
+                "Are you sure you want to log out?",
+                "Confirm Logout",
                 MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question);
+                MessageBoxIcon.Question,
+                MessageBoxDefaultButton.Button2);
 
-            if (result == DialogResult.Yes)
+            if (confirmation == DialogResult.Yes)
             {
+                DialogResult = DialogResult.Retry;
+
                 Close();
             }
         }

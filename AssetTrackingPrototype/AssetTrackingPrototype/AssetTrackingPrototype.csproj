@@ -93,6 +93,12 @@
     <Compile Include="Forms\HardwareManagementForm.Designer.cs">
       <DependentUpon>HardwareManagementForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\InstallationManagementForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\InstallationManagementForm.Designer.cs">
+      <DependentUpon>InstallationManagementForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\SoftwareForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -111,6 +117,7 @@
     <Compile Include="Models\Employee.cs" />
     <Compile Include="Models\EmployeeDependencies.cs" />
     <Compile Include="Models\HardwareAsset.cs" />
+    <Compile Include="Models\Installation.cs" />
     <Compile Include="mssql2500520DataSet.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -122,6 +129,7 @@
     <Compile Include="Repositories\DashboardRepository.cs" />
     <Compile Include="Repositories\EmployeeRespository.cs" />
     <Compile Include="Repositories\HardwareRepository.cs" />
+    <Compile Include="Repositories\InstallationRepository.cs" />
     <Compile Include="Repositories\SoftwareRepository.cs" />
     <Compile Include="Sevices\HardwareService.cs" />
     <Compile Include="Sevices\SoftwareService.cs" />
@@ -141,6 +149,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\HardwareManagementForm.resx">
       <DependentUpon>HardwareManagementForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\InstallationManagementForm.resx">
+      <DependentUpon>InstallationManagementForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\SoftwareForm.resx">
       <DependentUpon>SoftwareForm.cs</DependentUpon>

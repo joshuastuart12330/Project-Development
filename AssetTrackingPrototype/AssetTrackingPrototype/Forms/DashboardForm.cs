@@ -24,6 +24,7 @@ namespace AssetTrackingPrototype.Forms
             btnDashboard.Click += btnDashboard_Click;
             btnHardware.Click += btnHardware_Click;
             btnEmployees.Click += btnEmployees_Click;
+            btnInstallations.Click += btnInstallations_Click;
             btnAddHardware.Click += btnAddHardware_Click;
             btnSoftware.Click += btnSoftware_Click;
             btnRefresh.Click += btnRefresh_Click;
@@ -36,6 +37,20 @@ namespace AssetTrackingPrototype.Forms
                 new EmployeeManagementForm())
             {
                 employeeForm.ShowDialog(this);
+            }
+
+            await LoadDashboardAsync();
+        }
+
+        private async void btnInstallations_Click(object sender, EventArgs e)
+        {
+            using (InstallationManagementForm installationForm =
+                new InstallationManagementForm())
+            {
+                installationForm.StartPosition =
+                    FormStartPosition.CenterParent;
+
+                installationForm.ShowDialog(this);
             }
 
             await LoadDashboardAsync();

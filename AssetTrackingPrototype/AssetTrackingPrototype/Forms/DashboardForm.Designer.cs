@@ -129,7 +129,6 @@
             // btnInstallations
             // 
             this.btnInstallations.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnInstallations.Enabled = false;
             this.btnInstallations.FlatAppearance.BorderSize = 0;
             this.btnInstallations.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnInstallations.Font = new System.Drawing.Font("Segoe UI", 11F);

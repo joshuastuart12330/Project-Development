@@ -120,6 +120,7 @@
     <Compile Include="Sevices\HardwareService.cs" />
     <Compile Include="Sevices\SoftwareService.cs" />
     <Compile Include="Validation\EmployeeValidator.cs" />
+    <Compile Include="Validation\SoftwareValidator.cs" />
     <EmbeddedResource Include="Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
     </EmbeddedResource>

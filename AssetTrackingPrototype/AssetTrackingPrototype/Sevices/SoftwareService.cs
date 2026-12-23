@@ -6,6 +6,7 @@ namespace AssetTrackingPrototype.Services
 {
     public class SoftwareService
     {
+        // Retrieve operating system information from Windows
         public SoftwareAsset GetOperatingSystem()
         {
             using (ManagementObjectSearcher searcher =
@@ -18,17 +19,22 @@ namespace AssetTrackingPrototype.Services
                 {
                     foreach (ManagementObject os in results)
                     {
-                        return new SoftwareAsset
+                        using (os)
                         {
-                            OperatingSystemName =
-                                os["Caption"]?.ToString() ?? "",
+                            SoftwareAsset software = new SoftwareAsset
+                            {
+                                OperatingSystemName =
+                                    os["Caption"]?.ToString().Trim() ?? "",
 
-                            Version =
-                                os["Version"]?.ToString() ?? "",
+                                Version =
+                                    os["Version"]?.ToString().Trim() ?? "",
 
-                            Manufacturer =
-                                os["Manufacturer"]?.ToString() ?? ""
-                        };
+                                Manufacturer =
+                                    os["Manufacturer"]?.ToString().Trim() ?? ""
+                            };
+
+                            return software;
+                        }
                     }
                 }
             }

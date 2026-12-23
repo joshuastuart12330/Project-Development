@@ -10,6 +10,7 @@ using System.Management;
 using System.Net;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using AssetTrackingPrototype.Validation;
 
 namespace AssetTrackingPrototype
 {
@@ -452,44 +453,75 @@ namespace AssetTrackingPrototype
 
             bool isValid = true;
 
-            if (string.IsNullOrWhiteSpace(txtSystemName.Text))
+            if (!HardwareValidator.IsValidSystemName(
+                txtSystemName.Text))
             {
                 errorProvider1.SetError(
-                    txtSystemName, "System name is required.");
+                    txtSystemName,
+                    "Enter a system name of up to 255 characters.");
 
                 isValid = false;
             }
 
-            if (string.IsNullOrWhiteSpace(txtAssetType.Text))
+            if (!HardwareValidator.IsValidAssetType(
+                txtAssetType.Text))
             {
                 errorProvider1.SetError(
-                    txtAssetType, "Asset type is required.");
+                    txtAssetType,
+                    "Enter a valid system type.");
 
                 isValid = false;
             }
 
-            if (cmbEmployee.SelectedValue == null)
+            if (!HardwareValidator.IsValidModel(txtModel.Text))
             {
                 errorProvider1.SetError(
-                    cmbEmployee, "Select a responsible employee.");
+                    txtModel,
+                    "Model cannot exceed 255 characters.");
 
                 isValid = false;
             }
 
-            if (!string.IsNullOrWhiteSpace(txtIPAddress.Text) &&
-                !IPAddress.TryParse(txtIPAddress.Text.Trim(), out _))
+            if (!HardwareValidator.IsValidManufacturer(
+                txtManufacturer.Text))
             {
                 errorProvider1.SetError(
-                    txtIPAddress, "Enter a valid IP address.");
+                    txtManufacturer,
+                    "Manufacturer cannot exceed 255 characters.");
 
                 isValid = false;
             }
 
-            if (dtpPurchaseDate.Checked &&
-                dtpPurchaseDate.Value.Date > DateTime.Today)
+            if (!HardwareValidator.IsValidIPAddress(
+                txtIPAddress.Text))
             {
                 errorProvider1.SetError(
-                    dtpPurchaseDate, "Purchase date cannot be in the future.");
+                    txtIPAddress,
+                    "Enter a valid IPv4 or IPv6 address.");
+
+                isValid = false;
+            }
+
+            if (cmbEmployee.SelectedValue == null ||
+                !HardwareValidator.IsValidEmployee(
+                    Convert.ToInt32(cmbEmployee.SelectedValue)))
+            {
+                errorProvider1.SetError(
+                    cmbEmployee,
+                    "Select a responsible employee.");
+
+                isValid = false;
+            }
+
+            DateTime? purchaseDate = dtpPurchaseDate.Checked
+                ? dtpPurchaseDate.Value.Date
+                : (DateTime?)null;
+
+            if (!HardwareValidator.IsValidPurchaseDate(purchaseDate))
+            {
+                errorProvider1.SetError(
+                    dtpPurchaseDate,
+                    "Purchase date cannot be in the future.");
 
                 isValid = false;
             }

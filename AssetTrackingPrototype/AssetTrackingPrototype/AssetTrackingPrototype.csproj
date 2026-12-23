@@ -172,6 +172,7 @@
     <Compile Include="Services\HardwareService.cs" />
     <Compile Include="Services\SoftwareService.cs" />
     <Compile Include="Validation\EmployeeValidator.cs" />
+    <Compile Include="Validation\HardwareValidator.cs" />
     <Compile Include="Validation\PasswordValidator.cs" />
     <Compile Include="Validation\SoftwareValidator.cs" />
     <EmbeddedResource Include="Form1.resx">

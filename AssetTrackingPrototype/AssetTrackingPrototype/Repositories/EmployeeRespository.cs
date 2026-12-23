@@ -4,13 +4,14 @@ using System.Threading.Tasks;
 using AssetTrackingPrototype.Models;
 using System;
 using System.Data;
+using AssetTrackingPrototype.Security;
 
 namespace AssetTrackingPrototype.Repositories
 {
     public class EmployeeRepository
     {
-        private readonly string connectionString =
-            Properties.Settings.Default.mssql2500520ConnectionString;
+        private string connectionString =>
+    DatabaseConfig.GetConnectionString();
 
         // Retrieve all employees and their departments
         public async Task<List<Employee>> GetAllEmployeesAsync()

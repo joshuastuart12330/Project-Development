@@ -4,13 +4,14 @@ using System.Data;
 using System.Data.SqlClient;
 using System.Threading.Tasks;
 using AssetTrackingPrototype.Models;
+using AssetTrackingPrototype.Security;
 
 namespace AssetTrackingPrototype.Repositories
 {
     public class InstallationRepository
     {
-        private readonly string connectionString =
-            Properties.Settings.Default.mssql2500520ConnectionString;
+        private string connectionString =>
+    DatabaseConfig.GetConnectionString();
 
         // Retrieve all hardware and software installation links
         public async Task<List<Installation>>

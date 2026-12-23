@@ -3,13 +3,14 @@ using System.Data.SqlClient;
 using System.Threading.Tasks;
 using AssetTrackingPrototype.Models;
 using System;
+using AssetTrackingPrototype.Security;
 
 namespace AssetTrackingPrototype.Repositories
 {
     public class HardwareRepository
     {
-        private readonly string connectionString =
-            Properties.Settings.Default.mssql2500520ConnectionString;
+        private string connectionString =>
+    DatabaseConfig.GetConnectionString();
 
         // Retrieve hardware assets with employee and department details
         public async Task<DataTable> GetAllHardwareAsync()

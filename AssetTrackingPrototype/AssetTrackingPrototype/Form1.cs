@@ -16,6 +16,7 @@ using System.Windows.Forms;
 using AssetTrackingPrototype.Models;
 using AssetTrackingPrototype.Services;
 using AssetTrackingPrototype.Repositories;
+using AssetTrackingPrototype.Security;
 
 namespace AssetTrackingPrototype
 {
@@ -132,11 +133,13 @@ namespace AssetTrackingPrototype
         {
             try
             {
-                using (EmployeesTableAdapter adapter =
-                    new EmployeesTableAdapter())
+                using (EmployeesTableAdapter adapter =new EmployeesTableAdapter())
                 {
+                    adapter.Connection.ConnectionString =
+                        DatabaseConfig.GetConnectionString();
+
                     var employees = adapter.GetData()
-                        .OrderBy(employee => employee.LastName)
+                                        .OrderBy(employee => employee.LastName)
                         .ThenBy(employee => employee.FirstName)
                         .Select(employee => new
                         {
@@ -169,7 +172,7 @@ namespace AssetTrackingPrototype
             {
                 mssql2500520DataSet myDB = new mssql2500520DataSet();
                 mssql2500520DataSetTableAdapters.AssetsTableAdapter assetTableAdapter = new mssql2500520DataSetTableAdapters.AssetsTableAdapter();
-
+                assetTableAdapter.Connection.ConnectionString =DatabaseConfig.GetConnectionString();
                 if (cmbEmployee.SelectedValue == null)
                 {
                     MessageBox.Show("Please select a responsible employee.");

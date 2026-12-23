@@ -3,13 +3,14 @@ using System.Data.SqlClient;
 using System.Threading.Tasks;
 using AssetTrackingPrototype.Models;
 using System.Data;
+using AssetTrackingPrototype.Security;
 
 namespace AssetTrackingPrototype.Repositories
 {
     public class SoftwareRepository
     {
-        private readonly string connectionString =
-            Properties.Settings.Default.mssql2500520ConnectionString;
+        private string connectionString =>
+    DatabaseConfig.GetConnectionString();
 
         // Retrieve software assets, ownership and installation counts
         public async Task<List<SoftwareAsset>> GetAllSoftwareAsync()

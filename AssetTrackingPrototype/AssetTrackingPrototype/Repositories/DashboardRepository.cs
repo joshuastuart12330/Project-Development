@@ -1,13 +1,14 @@
 ﻿using System.Data.SqlClient;
 using System.Threading.Tasks;
 using AssetTrackingPrototype.Models;
+using AssetTrackingPrototype.Security;
 
 namespace AssetTrackingPrototype.Repositories
 {
     public class DashboardRepository
     {
-        private readonly string connectionString =
-            Properties.Settings.Default.mssql2500520ConnectionString;
+        private string connectionString =>
+    DatabaseConfig.GetConnectionString();
 
         // Retrieve dashboard totals in a single database request
         public async Task<DashboardStatistics> GetStatisticsAsync()

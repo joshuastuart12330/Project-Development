@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AssetTrackingPrototype.Tests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+beeebb6bd4f4598b3d154e8fcb890379ebc1df2e")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+713b2620527f083b61ccb5ebc18033f5d101e51d")]
 [assembly: System.Reflection.AssemblyProductAttribute("AssetTrackingPrototype.Tests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AssetTrackingPrototype.Tests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

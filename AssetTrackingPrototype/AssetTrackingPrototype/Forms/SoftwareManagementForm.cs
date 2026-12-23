@@ -7,6 +7,7 @@ using System.Windows.Forms;
 using AssetTrackingPrototype.Helpers;
 using AssetTrackingPrototype.Models;
 using AssetTrackingPrototype.Repositories;
+using AssetTrackingPrototype.Security;
 
 namespace AssetTrackingPrototype.Forms
 {
@@ -22,6 +23,7 @@ namespace AssetTrackingPrototype.Forms
 
         public SoftwareManagementForm()
         {
+            AuthorisationService.RequireAdministrator();
             InitializeComponent();
 
             ConfigureGrid();
@@ -151,6 +153,22 @@ namespace AssetTrackingPrototype.Forms
                 softwareAssets = results;
 
                 ApplySearchFilter();
+            }
+            catch (SqlException ex) when (ex.Number == 51001)
+            {
+                if (!IsDisposed && !Disposing)
+                {
+                    MessageBox.Show(
+                        "Your administrator permissions are no longer valid. " +
+                        "Please sign in again.",
+                        "Access Denied",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+
+                    SessionManager.EndSession();
+
+                    Close();
+                }
             }
             catch (SqlException)
             {

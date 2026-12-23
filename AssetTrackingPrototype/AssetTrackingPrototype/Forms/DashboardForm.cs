@@ -26,7 +26,7 @@ namespace AssetTrackingPrototype.Forms
                 throw new UnauthorizedAccessException(
                     "Administrator access is required.");
             }
-
+            AuthorisationService.RequireAdministrator();
             InitializeComponent();
 
             currentUser = session;
@@ -120,6 +120,22 @@ namespace AssetTrackingPrototype.Forms
                 lblStatus.Text =
                     "Last updated: " +
                     DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss");
+            }
+            catch (SqlException ex) when (ex.Number == 51001)
+            {
+                if (!IsDisposed && !Disposing)
+                {
+                    MessageBox.Show(
+                        "Your administrator permissions are no longer valid. " +
+                        "Please sign in again.",
+                        "Access Denied",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+
+                    SessionManager.EndSession();
+
+                    Close();
+                }
             }
             catch (SqlException)
             {

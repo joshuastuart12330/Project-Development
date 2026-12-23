@@ -29,6 +29,7 @@ namespace AssetTrackingPrototype
         private bool isEditMode => editingAsset != null;
         public Form1()
         {
+            AuthorisationService.RequireAdministrator();
             InitializeComponent();
         }
 

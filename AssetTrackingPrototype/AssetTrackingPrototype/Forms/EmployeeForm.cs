@@ -5,6 +5,7 @@ using System.Windows.Forms;
 using AssetTrackingPrototype.Models;
 using AssetTrackingPrototype.Repositories;
 using AssetTrackingPrototype.Validation;
+using AssetTrackingPrototype.Security;
 
 namespace AssetTrackingPrototype.Forms
 {
@@ -22,6 +23,7 @@ namespace AssetTrackingPrototype.Forms
         // Constructor for adding employees
         public EmployeeForm()
         {
+            AuthorisationService.RequireAdministrator();
             InitializeComponent();
 
             btnSave.Enabled = false;

@@ -5,6 +5,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using AssetTrackingPrototype.Repositories;
+using AssetTrackingPrototype.Security;
 
 namespace AssetTrackingPrototype.Forms
 {
@@ -23,6 +24,7 @@ namespace AssetTrackingPrototype.Forms
 
         public InstallationForm()
         {
+            AuthorisationService.RequireAdministrator();
             InitializeComponent();
 
             btnLink.Enabled = false;

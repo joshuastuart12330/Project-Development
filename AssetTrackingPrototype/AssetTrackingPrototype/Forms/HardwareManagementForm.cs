@@ -7,6 +7,7 @@ using System.Windows.Forms;
 using AssetTrackingPrototype.Repositories;
 using AssetTrackingPrototype.Models;
 using AssetTrackingPrototype.Helpers;
+using AssetTrackingPrototype.Security;
 
 namespace AssetTrackingPrototype.Forms
 {
@@ -21,6 +22,7 @@ namespace AssetTrackingPrototype.Forms
 
         public HardwareManagementForm()
         {
+            AuthorisationService.RequireAdministrator();
             InitializeComponent();
 
             ConfigureGrid();
@@ -182,6 +184,22 @@ namespace AssetTrackingPrototype.Forms
                         "Deletion Restricted",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Warning);
+                }
+            }
+            catch (SqlException ex) when (ex.Number == 51001)
+            {
+                if (!IsDisposed && !Disposing)
+                {
+                    MessageBox.Show(
+                        "Your administrator permissions are no longer valid. " +
+                        "Please sign in again.",
+                        "Access Denied",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+
+                    SessionManager.EndSession();
+
+                    Close();
                 }
             }
             catch (SqlException)

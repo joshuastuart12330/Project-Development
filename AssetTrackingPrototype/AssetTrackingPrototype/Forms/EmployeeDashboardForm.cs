@@ -137,6 +137,19 @@ namespace AssetTrackingPrototype.Forms
                             "dd/MM/yyyy HH:mm:ss");
                 }
             }
+            catch (SqlException ex) when (ex.Number == 51001)
+            {
+                if (!IsDisposed && !Disposing)
+                {
+                    MessageBox.Show(
+                        "You no longer have permission to perform this action.",
+                        "Access Denied",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+
+                    Close();
+                }
+            }
             catch (SqlException)
             {
                 if (!IsDisposed && !Disposing)

@@ -8,6 +8,7 @@ using AssetTrackingPrototype.Models;
 using AssetTrackingPrototype.Repositories;
 using AssetTrackingPrototype.Services;
 using AssetTrackingPrototype.Validation;
+using AssetTrackingPrototype.Security;
 
 namespace AssetTrackingPrototype.Forms
 {
@@ -30,6 +31,7 @@ namespace AssetTrackingPrototype.Forms
 
         public SoftwareForm()
         {
+            AuthorisationService.RequireAdministrator();
             InitializeComponent();
 
             btnSave.Enabled = false;

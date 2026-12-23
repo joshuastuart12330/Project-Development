@@ -34,6 +34,8 @@ namespace AssetTrackingPrototype.Forms
 
             btnEdit.Click += btnEdit_Click;
 
+            btnDelete.Click += btnDelete_Click;
+
             btnRefresh.Click += btnRefresh_Click;
 
             btnClose.Click += btnClose_Click;
@@ -132,6 +134,8 @@ namespace AssetTrackingPrototype.Forms
 
             btnRefresh.Enabled = false;
             btnAdd.Enabled = false;
+            btnEdit.Enabled = false;
+            btnDelete.Enabled = false;
             txtSearch.Enabled = false;
 
             lblStatus.Text = "Loading software assets...";
@@ -173,6 +177,8 @@ namespace AssetTrackingPrototype.Forms
                 {
                     btnRefresh.Enabled = true;
                     btnAdd.Enabled = true;
+                    btnEdit.Enabled = softwareAssets.Count > 0;
+                    btnDelete.Enabled = softwareAssets.Count > 0;
                     txtSearch.Enabled = true;
                 }
             }
@@ -294,6 +300,141 @@ namespace AssetTrackingPrototype.Forms
                 if (softwareForm.ShowDialog(this) == DialogResult.OK)
                 {
                     await LoadSoftwareAsync();
+                }
+            }
+        }
+
+        private async void btnDelete_Click(object sender, EventArgs e)
+        {
+            SoftwareAsset selectedSoftware = GetSelectedSoftware();
+
+            if (selectedSoftware == null)
+            {
+                MessageBox.Show(
+                    "Please select a software asset to delete.",
+                    "No Software Selected",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                return;
+            }
+
+            // Prevent deletion of installed software
+            if (selectedSoftware.InstallationCount > 0)
+            {
+                MessageBox.Show(
+                    "This software is currently linked to " +
+                    selectedSoftware.InstallationCount +
+                    " hardware asset(s).\n\n" +
+                    "Remove the associated installation links " +
+                    "before deleting this software.",
+                    "Deletion Restricted",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                return;
+            }
+
+            DialogResult confirmation = MessageBox.Show(
+                "Are you sure you want to delete this software asset?\n\n" +
+                "Operating System: " +
+                selectedSoftware.OperatingSystemName + "\n" +
+                "Version: " +
+                selectedSoftware.Version + "\n" +
+                "Manufacturer: " +
+                selectedSoftware.Manufacturer + "\n" +
+                "Responsible Employee: " +
+                selectedSoftware.ResponsibleEmployee +
+                "\n\nThis action cannot be undone.",
+                "Confirm Software Deletion",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning,
+                MessageBoxDefaultButton.Button2);
+
+            if (confirmation != DialogResult.Yes)
+                return;
+
+            btnAdd.Enabled = false;
+            btnEdit.Enabled = false;
+            btnDelete.Enabled = false;
+            btnRefresh.Enabled = false;
+            txtSearch.Enabled = false;
+
+            try
+            {
+                bool deleted =
+                    await softwareRepository.DeleteSoftwareAsync(
+                        selectedSoftware.SoftwareAssetID);
+
+                if (IsDisposed || Disposing)
+                    return;
+
+                if (deleted)
+                {
+                    MessageBox.Show(
+                        "Software asset deleted successfully.",
+                        "Deletion Successful",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
+                }
+                else
+                {
+                    MessageBox.Show(
+                        "The software could not be deleted. " +
+                        "It may have been removed or linked to " +
+                        "hardware by another user.",
+                        "Deletion Failed",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+                }
+
+                await LoadSoftwareAsync();
+            }
+            catch (SqlException ex) when (ex.Number == 547)
+            {
+                if (!IsDisposed && !Disposing)
+                {
+                    MessageBox.Show(
+                        "This software has associated installation " +
+                        "records and cannot be deleted.",
+                        "Deletion Restricted",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+                }
+            }
+            catch (SqlException)
+            {
+                if (!IsDisposed && !Disposing)
+                {
+                    MessageBox.Show(
+                        "Unable to delete the software asset. " +
+                        "Please check your database connection.",
+                        "Database Error",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
+                }
+            }
+            catch (Exception)
+            {
+                if (!IsDisposed && !Disposing)
+                {
+                    MessageBox.Show(
+                        "An unexpected error occurred while " +
+                        "deleting the software asset.",
+                        "Deletion Error",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
+                }
+            }
+            finally
+            {
+                if (!IsDisposed && !Disposing)
+                {
+                    btnAdd.Enabled = true;
+                    btnEdit.Enabled = softwareAssets.Count > 0;
+                    btnDelete.Enabled = softwareAssets.Count > 0;
+                    btnRefresh.Enabled = true;
+                    txtSearch.Enabled = true;
                 }
             }
         }

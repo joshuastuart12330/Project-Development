@@ -174,6 +174,43 @@ namespace AssetTrackingPrototype.Repositories
             }
         }
 
+        // Delete software only when no installations exist
+        public async Task<bool> DeleteSoftwareAsync(int softwareAssetID)
+        {
+            const string query = @"
+        DELETE FROM dbo.SoftwareAssets
+        WHERE SoftwareAssetID = @SoftwareAssetID
+
+        AND NOT EXISTS
+        (
+            SELECT 1
+            FROM dbo.Installations
+            WHERE SoftwareAssetID = @SoftwareAssetID
+        )";
+
+            using (SqlConnection connection =
+                new SqlConnection(connectionString))
+            {
+                using (SqlCommand command =
+                    new SqlCommand(query, connection))
+                {
+                    command.CommandTimeout = 15;
+
+                    command.Parameters.Add(
+                        "@SoftwareAssetID",
+                        SqlDbType.Int).Value =
+                        softwareAssetID;
+
+                    await connection.OpenAsync();
+
+                    int rowsAffected =
+                        await command.ExecuteNonQueryAsync();
+
+                    return rowsAffected == 1;
+                }
+            }
+        }
+
         // Reuse SQL parameters for software registration and editing
         private void AddSoftwareParameters(
             SqlCommand command, SoftwareAsset software)

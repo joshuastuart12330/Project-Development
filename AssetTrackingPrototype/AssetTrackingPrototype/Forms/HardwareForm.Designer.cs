@@ -1,6 +1,6 @@
 ﻿namespace AssetTrackingPrototype
 {
-    partial class Form1
+    partial class HardwareForm
     {
         /// <summary>
         /// Required designer variable.
@@ -63,7 +63,7 @@
             this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button1.ForeColor = System.Drawing.Color.White;
             this.button1.Location = new System.Drawing.Point(35, 110);
-            this.button1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.button1.Margin = new System.Windows.Forms.Padding(4);
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(750, 45);
             this.button1.TabIndex = 0;
@@ -74,7 +74,7 @@
             // txtSystemName
             // 
             this.txtSystemName.Location = new System.Drawing.Point(35, 200);
-            this.txtSystemName.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtSystemName.Margin = new System.Windows.Forms.Padding(4);
             this.txtSystemName.Name = "txtSystemName";
             this.txtSystemName.Size = new System.Drawing.Size(345, 25);
             this.txtSystemName.TabIndex = 6;
@@ -93,7 +93,7 @@
             // txtModel
             // 
             this.txtModel.Location = new System.Drawing.Point(35, 265);
-            this.txtModel.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtModel.Margin = new System.Windows.Forms.Padding(4);
             this.txtModel.Name = "txtModel";
             this.txtModel.Size = new System.Drawing.Size(345, 25);
             this.txtModel.TabIndex = 8;
@@ -101,7 +101,7 @@
             // txtManufacturer
             // 
             this.txtManufacturer.Location = new System.Drawing.Point(35, 330);
-            this.txtManufacturer.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtManufacturer.Margin = new System.Windows.Forms.Padding(4);
             this.txtManufacturer.Name = "txtManufacturer";
             this.txtManufacturer.Size = new System.Drawing.Size(345, 25);
             this.txtManufacturer.TabIndex = 9;
@@ -109,7 +109,7 @@
             // txtAssetType
             // 
             this.txtAssetType.Location = new System.Drawing.Point(35, 395);
-            this.txtAssetType.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtAssetType.Margin = new System.Windows.Forms.Padding(4);
             this.txtAssetType.Name = "txtAssetType";
             this.txtAssetType.Size = new System.Drawing.Size(345, 25);
             this.txtAssetType.TabIndex = 10;
@@ -117,7 +117,7 @@
             // txtIPAddress
             // 
             this.txtIPAddress.Location = new System.Drawing.Point(35, 460);
-            this.txtIPAddress.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtIPAddress.Margin = new System.Windows.Forms.Padding(4);
             this.txtIPAddress.Name = "txtIPAddress";
             this.txtIPAddress.Size = new System.Drawing.Size(345, 25);
             this.txtIPAddress.TabIndex = 11;
@@ -125,7 +125,7 @@
             // txtComment
             // 
             this.txtComment.Location = new System.Drawing.Point(430, 330);
-            this.txtComment.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtComment.Margin = new System.Windows.Forms.Padding(4);
             this.txtComment.Multiline = true;
             this.txtComment.Name = "txtComment";
             this.txtComment.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
@@ -157,7 +157,7 @@
             this.dtpPurchaseDate.Checked = false;
             this.dtpPurchaseDate.Format = System.Windows.Forms.DateTimePickerFormat.Short;
             this.dtpPurchaseDate.Location = new System.Drawing.Point(430, 265);
-            this.dtpPurchaseDate.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.dtpPurchaseDate.Margin = new System.Windows.Forms.Padding(4);
             this.dtpPurchaseDate.Name = "dtpPurchaseDate";
             this.dtpPurchaseDate.ShowCheckBox = true;
             this.dtpPurchaseDate.Size = new System.Drawing.Size(355, 25);
@@ -181,7 +181,7 @@
             this.button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button2.ForeColor = System.Drawing.Color.White;
             this.button2.Location = new System.Drawing.Point(430, 520);
-            this.button2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.button2.Margin = new System.Windows.Forms.Padding(4);
             this.button2.Name = "button2";
             this.button2.Size = new System.Drawing.Size(170, 45);
             this.button2.TabIndex = 19;
@@ -195,7 +195,7 @@
             this.cmbEmployee.DropDownWidth = 500;
             this.cmbEmployee.FormattingEnabled = true;
             this.cmbEmployee.Location = new System.Drawing.Point(430, 200);
-            this.cmbEmployee.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.cmbEmployee.Margin = new System.Windows.Forms.Padding(4);
             this.cmbEmployee.Name = "cmbEmployee";
             this.cmbEmployee.Size = new System.Drawing.Size(355, 25);
             this.cmbEmployee.TabIndex = 20;
@@ -289,7 +289,7 @@
             this.lblRequired.TabIndex = 28;
             this.lblRequired.Text = "* Required fields";
             // 
-            // Form1
+            // HardwareForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 17F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
@@ -320,10 +320,10 @@
             this.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(24)))), ((int)(((byte)(39)))), ((int)(((byte)(58)))));
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.MaximizeBox = false;
             this.MinimizeBox = false;
-            this.Name = "Form1";
+            this.Name = "HardwareForm";
             this.Text = "ScottishGlen - Hardware Asset";
             this.Load += new System.EventHandler(this.Form1_Load);
             ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).EndInit();

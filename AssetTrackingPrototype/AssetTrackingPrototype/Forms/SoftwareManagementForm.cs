@@ -44,10 +44,41 @@ namespace AssetTrackingPrototype.Forms
 
             Button btnCheck = new Button
             {
+                Name = "btnCheck",
                 Text = "Check Vulnerabilities",
-                Location = new System.Drawing.Point(1160, 135),
-                Size = new System.Drawing.Size(185, 40)
+
+                Location = new System.Drawing.Point(915, 35),
+
+                Size = new System.Drawing.Size(230, 50),
+
+                BackColor = System.Drawing.Color.FromArgb(99, 67, 156),
+
+                ForeColor = System.Drawing.Color.White,
+
+                Font = new System.Drawing.Font(
+        "Segoe UI", 11F,
+        System.Drawing.FontStyle.Bold),
+
+                FlatStyle = FlatStyle.Flat,
+
+                Cursor = Cursors.Hand,
+
+                TextAlign = System.Drawing.ContentAlignment.MiddleCenter,
+
+                Anchor = AnchorStyles.Top | AnchorStyles.Right,
+
+                UseVisualStyleBackColor = false,
+
+                TabIndex = 11
             };
+
+            btnCheck.FlatAppearance.BorderSize = 0;
+
+            btnCheck.FlatAppearance.MouseOverBackColor =
+                System.Drawing.Color.FromArgb(119, 87, 176);
+
+            btnCheck.FlatAppearance.MouseDownBackColor =
+                System.Drawing.Color.FromArgb(75, 48, 125);
             btnCheck.Click += btnCheck_Click;
             Controls.Add(btnCheck);
         }

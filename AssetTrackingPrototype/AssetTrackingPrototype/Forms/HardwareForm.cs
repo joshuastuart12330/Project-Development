@@ -14,14 +14,14 @@ using AssetTrackingPrototype.Validation;
 
 namespace AssetTrackingPrototype
 {
-    public partial class Form1 : Form
+    public partial class HardwareForm : Form
     {
         private readonly HardwareService hardwareService = new HardwareService();
         private readonly HardwareRepository hardwareRepository = new HardwareRepository();
         private readonly EmployeeRepository employeeRepository = new EmployeeRepository();
         private readonly HardwareAsset editingAsset;
         private bool isEditMode => editingAsset != null;
-        public Form1()
+        public HardwareForm()
         {
             AuthorisationService.RequireAdministrator();
 
@@ -33,7 +33,7 @@ namespace AssetTrackingPrototype
         }
 
         // Open the form in edit mode
-        public Form1(HardwareAsset asset) : this()
+        public HardwareForm(HardwareAsset asset) : this()
         {
             editingAsset = asset ??
                 throw new ArgumentNullException(nameof(asset));

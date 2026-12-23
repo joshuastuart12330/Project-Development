@@ -252,7 +252,7 @@ namespace AssetTrackingPrototype.Forms
         private async void btnAddHardware_Click(
             object sender, EventArgs e)
         {
-            using (Form1 hardwareForm = new Form1())
+            using (HardwareForm hardwareForm = new HardwareForm())
             {
                 hardwareForm.Text = "Add Hardware Asset";
 

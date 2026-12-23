@@ -98,7 +98,7 @@ namespace AssetTrackingPrototype.Forms
                 return;
             }
 
-            using (Form1 editForm = new Form1(selectedAsset))
+            using (HardwareForm editForm = new HardwareForm(selectedAsset))
             {
                 editForm.StartPosition =
                     FormStartPosition.CenterParent;
@@ -437,7 +437,7 @@ namespace AssetTrackingPrototype.Forms
         private async void btnAdd_Click(
             object sender, EventArgs e)
         {
-            using (Form1 hardwareForm = new Form1())
+            using (HardwareForm hardwareForm = new HardwareForm())
             {
                 hardwareForm.Text = "Add Hardware Asset";
 

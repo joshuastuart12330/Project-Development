@@ -1,0 +1,263 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Data.SqlClient;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using AssetTrackingPrototype.Helpers;
+using AssetTrackingPrototype.Models;
+using AssetTrackingPrototype.Repositories;
+
+namespace AssetTrackingPrototype.Forms
+{
+    public partial class SoftwareManagementForm : Form
+    {
+        private readonly SoftwareRepository softwareRepository =
+            new SoftwareRepository();
+
+        private List<SoftwareAsset> softwareAssets =
+            new List<SoftwareAsset>();
+
+        private bool isLoading;
+
+        public SoftwareManagementForm()
+        {
+            InitializeComponent();
+
+            ConfigureGrid();
+
+            Shown += SoftwareManagementForm_Shown;
+
+            txtSearch.TextChanged += txtSearch_TextChanged;
+
+            btnRefresh.Click += btnRefresh_Click;
+
+            btnClose.Click += btnClose_Click;
+        }
+
+        private async void SoftwareManagementForm_Shown(
+            object sender, EventArgs e)
+        {
+            await LoadSoftwareAsync();
+        }
+
+        // Configure the software table
+        private void ConfigureGrid()
+        {
+            GridStyleHelper.ApplyStyle(dgvSoftware);
+
+            dgvSoftware.AutoGenerateColumns = false;
+
+            dgvSoftware.Columns.Clear();
+
+            dgvSoftware.AutoSizeColumnsMode =
+                DataGridViewAutoSizeColumnsMode.Fill;
+
+            dgvSoftware.Columns.Add(
+                new DataGridViewTextBoxColumn
+                {
+                    Name = "OperatingSystemName",
+                    HeaderText = "Operating System",
+                    DataPropertyName =
+                        nameof(SoftwareAsset.OperatingSystemName),
+                    FillWeight = 23
+                });
+
+            dgvSoftware.Columns.Add(
+                new DataGridViewTextBoxColumn
+                {
+                    Name = "Version",
+                    HeaderText = "Version",
+                    DataPropertyName =
+                        nameof(SoftwareAsset.Version),
+                    FillWeight = 15
+                });
+
+            dgvSoftware.Columns.Add(
+                new DataGridViewTextBoxColumn
+                {
+                    Name = "Manufacturer",
+                    HeaderText = "Manufacturer",
+                    DataPropertyName =
+                        nameof(SoftwareAsset.Manufacturer),
+                    FillWeight = 19
+                });
+
+            dgvSoftware.Columns.Add(
+                new DataGridViewTextBoxColumn
+                {
+                    Name = "ResponsibleEmployee",
+                    HeaderText = "Responsible Employee",
+                    DataPropertyName =
+                        nameof(SoftwareAsset.ResponsibleEmployee),
+                    FillWeight = 18
+                });
+
+            dgvSoftware.Columns.Add(
+                new DataGridViewTextBoxColumn
+                {
+                    Name = "DepartmentName",
+                    HeaderText = "Department",
+                    DataPropertyName =
+                        nameof(SoftwareAsset.DepartmentName),
+                    FillWeight = 15
+                });
+
+            dgvSoftware.Columns.Add(
+                new DataGridViewTextBoxColumn
+                {
+                    Name = "InstallationCount",
+                    HeaderText = "Installations",
+                    DataPropertyName =
+                        nameof(SoftwareAsset.InstallationCount),
+                    FillWeight = 10
+                });
+
+            dgvSoftware.Columns["InstallationCount"]
+                .DefaultCellStyle.Alignment =
+                DataGridViewContentAlignment.MiddleCenter;
+        }
+
+        // Retrieve software records from SQL Server
+        private async Task LoadSoftwareAsync()
+        {
+            if (isLoading)
+                return;
+
+            isLoading = true;
+
+            btnRefresh.Enabled = false;
+            txtSearch.Enabled = false;
+
+            lblStatus.Text = "Loading software assets...";
+
+            try
+            {
+                List<SoftwareAsset> results =
+                    await softwareRepository.GetAllSoftwareAsync();
+
+                if (IsDisposed || Disposing)
+                    return;
+
+                softwareAssets = results;
+
+                ApplySearchFilter();
+            }
+            catch (SqlException)
+            {
+                if (!IsDisposed && !Disposing)
+                {
+                    lblStatus.Text =
+                        "Unable to retrieve software assets. " +
+                        "Click Refresh to retry.";
+                }
+            }
+            catch (Exception)
+            {
+                if (!IsDisposed && !Disposing)
+                {
+                    lblStatus.Text =
+                        "An unexpected error occurred.";
+                }
+            }
+            finally
+            {
+                isLoading = false;
+
+                if (!IsDisposed && !Disposing)
+                {
+                    btnRefresh.Enabled = true;
+                    txtSearch.Enabled = true;
+                }
+            }
+        }
+
+        private void txtSearch_TextChanged(
+            object sender, EventArgs e)
+        {
+            ApplySearchFilter();
+        }
+
+        // Search existing records without another database request
+        private void ApplySearchFilter()
+        {
+            string search = txtSearch.Text.Trim();
+
+            List<SoftwareAsset> filteredSoftware;
+
+            if (string.IsNullOrWhiteSpace(search))
+            {
+                filteredSoftware = softwareAssets;
+            }
+            else
+            {
+                filteredSoftware = softwareAssets
+                    .Where(software =>
+                        ContainsSearch(
+                            software.OperatingSystemName, search) ||
+
+                        ContainsSearch(
+                            software.Version, search) ||
+
+                        ContainsSearch(
+                            software.Manufacturer, search) ||
+
+                        ContainsSearch(
+                            software.ResponsibleEmployee, search) ||
+
+                        ContainsSearch(
+                            software.DepartmentName, search))
+                    .ToList();
+            }
+
+            dgvSoftware.DataSource = null;
+
+            dgvSoftware.DataSource = filteredSoftware;
+
+            dgvSoftware.ClearSelection();
+
+            if (softwareAssets.Count == 0)
+            {
+                lblStatus.Text =
+                    "No software assets have been registered.";
+            }
+            else
+            {
+                lblStatus.Text =
+                    $"Showing {filteredSoftware.Count} " +
+                    $"of {softwareAssets.Count} software assets.";
+            }
+        }
+
+        // Perform a case-insensitive search
+        private bool ContainsSearch(string value, string search)
+        {
+            return !string.IsNullOrEmpty(value) &&
+                value.IndexOf(
+                    search,
+                    StringComparison.OrdinalIgnoreCase) >= 0;
+        }
+
+        // Retrieve the selected software object
+        private SoftwareAsset GetSelectedSoftware()
+        {
+            if (dgvSoftware.SelectedRows.Count == 0)
+                return null;
+
+            return dgvSoftware.SelectedRows[0]
+                .DataBoundItem as SoftwareAsset;
+        }
+
+        private async void btnRefresh_Click(
+            object sender, EventArgs e)
+        {
+            await LoadSoftwareAsync();
+        }
+
+        private void btnClose_Click(
+            object sender, EventArgs e)
+        {
+            Close();
+        }
+    }
+}

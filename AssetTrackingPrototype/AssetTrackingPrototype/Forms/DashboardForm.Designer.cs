@@ -162,7 +162,6 @@
             // btnSoftware
             // 
             this.btnSoftware.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnSoftware.Enabled = false;
             this.btnSoftware.FlatAppearance.BorderSize = 0;
             this.btnSoftware.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSoftware.Font = new System.Drawing.Font("Segoe UI", 11F);
@@ -256,12 +255,13 @@
             // 
             this.lblHardwareCount.AutoSize = true;
             this.lblHardwareCount.Font = new System.Drawing.Font("Segoe UI", 30F, System.Drawing.FontStyle.Bold);
-            this.lblHardwareCount.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(120)))), ((int)(((byte)(160)))));
+            this.lblHardwareCount.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(39)))), ((int)(((byte)(150)))), ((int)(((byte)(100)))));
             this.lblHardwareCount.Location = new System.Drawing.Point(20, 55);
             this.lblHardwareCount.Name = "lblHardwareCount";
             this.lblHardwareCount.Size = new System.Drawing.Size(137, 54);
             this.lblHardwareCount.TabIndex = 1;
             this.lblHardwareCount.Text = "label1";
+            this.lblHardwareCount.Click += new System.EventHandler(this.lblHardwareCount_Click);
             // 
             // lblHardwareTitle
             // 
@@ -288,7 +288,7 @@
             // 
             this.lblSoftwareCount.AutoSize = true;
             this.lblSoftwareCount.Font = new System.Drawing.Font("Segoe UI", 30F, System.Drawing.FontStyle.Bold);
-            this.lblSoftwareCount.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(39)))), ((int)(((byte)(150)))), ((int)(((byte)(100)))));
+            this.lblSoftwareCount.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(120)))), ((int)(((byte)(160)))));
             this.lblSoftwareCount.Location = new System.Drawing.Point(20, 55);
             this.lblSoftwareCount.Name = "lblSoftwareCount";
             this.lblSoftwareCount.Size = new System.Drawing.Size(137, 54);

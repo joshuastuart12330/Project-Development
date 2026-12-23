@@ -25,6 +25,7 @@ namespace AssetTrackingPrototype.Forms
             btnHardware.Click += btnHardware_Click;
             btnEmployees.Click += btnEmployees_Click;
             btnAddHardware.Click += btnAddHardware_Click;
+            btnSoftware.Click += btnSoftware_Click;
             btnRefresh.Click += btnRefresh_Click;
             btnExit.Click += btnExit_Click;
         }
@@ -120,6 +121,20 @@ namespace AssetTrackingPrototype.Forms
             await LoadDashboardAsync();
         }
 
+        private async void btnSoftware_Click(object sender, EventArgs e)
+        {
+            using (SoftwareManagementForm softwareForm =
+                new SoftwareManagementForm())
+            {
+                softwareForm.StartPosition =
+                    FormStartPosition.CenterParent;
+
+                softwareForm.ShowDialog(this);
+            }
+
+            await LoadDashboardAsync();
+        }
+
         private async void btnDashboard_Click(
             object sender, EventArgs e)
         {
@@ -161,6 +176,11 @@ namespace AssetTrackingPrototype.Forms
             {
                 Close();
             }
+        }
+
+        private void lblHardwareCount_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

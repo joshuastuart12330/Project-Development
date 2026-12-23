@@ -11,5 +11,11 @@
         public string Manufacturer { get; set; }
 
         public int EmployeeID { get; set; }
+
+        public string ResponsibleEmployee { get; set; }
+
+        public string DepartmentName { get; set; }
+
+        public int InstallationCount { get; set; }
     }
 }

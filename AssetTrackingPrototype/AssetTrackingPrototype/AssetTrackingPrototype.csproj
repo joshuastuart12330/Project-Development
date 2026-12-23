@@ -97,6 +97,7 @@
     <Compile Include="Models\DashboardStatistics.cs" />
     <Compile Include="Models\Department.cs" />
     <Compile Include="Models\Employee.cs" />
+    <Compile Include="Models\EmployeeDependencies.cs" />
     <Compile Include="Models\HardwareAsset.cs" />
     <Compile Include="mssql2500520DataSet.Designer.cs">
       <AutoGen>True</AutoGen>

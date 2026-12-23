@@ -34,6 +34,8 @@ namespace AssetTrackingPrototype.Forms
 
             btnEdit.Click += btnEdit_Click;
 
+            btnDelete.Click += btnDelete_Click;
+
             btnRefresh.Click += btnRefresh_Click;
 
             btnClose.Click += btnClose_Click;
@@ -105,6 +107,7 @@ namespace AssetTrackingPrototype.Forms
             btnRefresh.Enabled = false;
             btnAdd.Enabled = false;
             btnEdit.Enabled = false;
+            btnDelete.Enabled = false;
             txtSearch.Enabled = false;
 
             lblStatus.Text = "Loading employees...";
@@ -147,6 +150,7 @@ namespace AssetTrackingPrototype.Forms
                     btnRefresh.Enabled = true;
                     btnAdd.Enabled = true;
                     btnEdit.Enabled = employees.Count > 0;
+                    btnDelete.Enabled = employees.Count > 0;
                     txtSearch.Enabled = true;
                 }
             }
@@ -208,6 +212,60 @@ namespace AssetTrackingPrototype.Forms
                 .DataBoundItem as Employee;
         }
 
+        // Explain why an employee cannot currently be deleted
+        private void ShowDependencyWarning(
+            Employee employee,
+            EmployeeDependencies dependencies)
+        {
+            string message =
+                "Cannot delete " + employee.FullName +
+                " because they have associated records.\n\n";
+
+            if (dependencies.HardwareCount > 0)
+            {
+                message +=
+                    "Hardware assets: " +
+                    dependencies.HardwareCount + "\n";
+            }
+
+            if (dependencies.SoftwareCount > 0)
+            {
+                message +=
+                    "Software assets: " +
+                    dependencies.SoftwareCount + "\n";
+            }
+
+            if (dependencies.AccountCount > 0)
+            {
+                message +=
+                    "User accounts: " +
+                    dependencies.AccountCount + "\n";
+            }
+
+            message += "\n";
+
+            if (dependencies.HardwareCount > 0 ||
+                dependencies.SoftwareCount > 0)
+            {
+                message +=
+                    "Reassign all associated assets to another " +
+                    "employee before deleting this record.\n";
+            }
+
+            if (dependencies.AccountCount > 0)
+            {
+                message +=
+                    "The associated user account must also be removed " +
+                    "before deleting this record.";
+            }
+
+            MessageBox.Show(
+                message,
+                "Employee Deletion Restricted",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Warning);
+        }
+
         private async void btnAdd_Click(object sender, EventArgs e)
         {
             using (EmployeeForm employeeForm = new EmployeeForm())
@@ -248,6 +306,139 @@ namespace AssetTrackingPrototype.Forms
                 if (employeeForm.ShowDialog(this) == DialogResult.OK)
                 {
                     await LoadEmployeesAsync();
+                }
+            }
+        }
+
+        private async void btnDelete_Click(
+    object sender, EventArgs e)
+        {
+            Employee selectedEmployee = GetSelectedEmployee();
+
+            if (selectedEmployee == null)
+            {
+                MessageBox.Show(
+                    "Please select an employee to delete.",
+                    "No Employee Selected",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                return;
+            }
+
+            btnDelete.Enabled = false;
+            btnEdit.Enabled = false;
+            btnAdd.Enabled = false;
+            btnRefresh.Enabled = false;
+            txtSearch.Enabled = false;
+
+            try
+            {
+                // Check for associated assets and user accounts
+                EmployeeDependencies dependencies =
+                    await employeeRepository
+                        .GetEmployeeDependenciesAsync(
+                            selectedEmployee.EmployeeID);
+
+                if (IsDisposed || Disposing)
+                    return;
+
+                if (dependencies.HasDependencies)
+                {
+                    ShowDependencyWarning(
+                        selectedEmployee, dependencies);
+
+                    return;
+                }
+
+                // Confirm deletion with the administrator
+                DialogResult confirmation = MessageBox.Show(
+                    "Are you sure you want to delete this employee?\n\n" +
+                    "Name: " + selectedEmployee.FullName + "\n" +
+                    "Email: " + selectedEmployee.EmailAddress + "\n" +
+                    "Department: " + selectedEmployee.DepartmentName +
+                    "\n\nThis action cannot be undone.",
+                    "Confirm Employee Deletion",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Warning,
+                    MessageBoxDefaultButton.Button2);
+
+                if (confirmation != DialogResult.Yes)
+                    return;
+
+                bool deleted =
+                    await employeeRepository.DeleteEmployeeAsync(
+                        selectedEmployee.EmployeeID);
+
+                if (IsDisposed || Disposing)
+                    return;
+
+                if (deleted)
+                {
+                    MessageBox.Show(
+                        "Employee deleted successfully.",
+                        "Deletion Successful",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
+                }
+                else
+                {
+                    MessageBox.Show(
+                        "The employee could not be deleted. " +
+                        "They may have been removed or assigned " +
+                        "new records by another user.",
+                        "Deletion Failed",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+                }
+
+                await LoadEmployeesAsync();
+            }
+            catch (SqlException ex) when (ex.Number == 547)
+            {
+                if (!IsDisposed && !Disposing)
+                {
+                    MessageBox.Show(
+                        "This employee has associated records " +
+                        "and cannot be deleted.",
+                        "Deletion Restricted",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+                }
+            }
+            catch (SqlException)
+            {
+                if (!IsDisposed && !Disposing)
+                {
+                    MessageBox.Show(
+                        "Unable to delete the employee. " +
+                        "Please check your database connection.",
+                        "Database Error",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
+                }
+            }
+            catch (Exception)
+            {
+                if (!IsDisposed && !Disposing)
+                {
+                    MessageBox.Show(
+                        "An unexpected error occurred while " +
+                        "deleting the employee.",
+                        "Deletion Error",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
+                }
+            }
+            finally
+            {
+                if (!IsDisposed && !Disposing)
+                {
+                    btnDelete.Enabled = employees.Count > 0;
+                    btnEdit.Enabled = employees.Count > 0;
+                    btnAdd.Enabled = true;
+                    btnRefresh.Enabled = true;
+                    txtSearch.Enabled = true;
                 }
             }
         }

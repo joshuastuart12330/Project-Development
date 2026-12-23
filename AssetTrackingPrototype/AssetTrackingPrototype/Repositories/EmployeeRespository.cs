@@ -110,6 +110,110 @@ namespace AssetTrackingPrototype.Repositories
             return departments;
         }
 
+        // Check whether an employee has associated records
+        public async Task<EmployeeDependencies>
+            GetEmployeeDependenciesAsync(int employeeID)
+        {
+            const string query = @"
+        SELECT
+            (SELECT COUNT(*)
+             FROM dbo.Assets
+             WHERE EmployeeID = @EmployeeID)
+             AS HardwareCount,
+
+            (SELECT COUNT(*)
+             FROM dbo.SoftwareAssets
+             WHERE EmployeeID = @EmployeeID)
+             AS SoftwareCount,
+
+            (SELECT COUNT(*)
+             FROM dbo.UserAccounts
+             WHERE EmployeeID = @EmployeeID)
+             AS AccountCount";
+
+            using (SqlConnection connection =
+                new SqlConnection(connectionString))
+            {
+                using (SqlCommand command =
+                    new SqlCommand(query, connection))
+                {
+                    command.CommandTimeout = 15;
+
+                    command.Parameters.Add(
+                        "@EmployeeID",
+                        SqlDbType.Int).Value = employeeID;
+
+                    await connection.OpenAsync();
+
+                    using (SqlDataReader reader =
+                        await command.ExecuteReaderAsync())
+                    {
+                        if (await reader.ReadAsync())
+                        {
+                            return new EmployeeDependencies
+                            {
+                                HardwareCount = reader.GetInt32(0),
+
+                                SoftwareCount = reader.GetInt32(1),
+
+                                AccountCount = reader.GetInt32(2)
+                            };
+                        }
+
+                        throw new InvalidOperationException(
+                            "Unable to retrieve employee dependencies.");
+                    }
+                }
+            }
+        }
+
+        // Delete an employee without associated records
+        public async Task<bool> DeleteEmployeeAsync(int employeeID)
+        {
+            const string query = @"
+        DELETE FROM dbo.Employees
+        WHERE EmployeeID = @EmployeeID
+
+        AND NOT EXISTS
+        (
+            SELECT 1 FROM dbo.Assets
+            WHERE EmployeeID = @EmployeeID
+        )
+
+        AND NOT EXISTS
+        (
+            SELECT 1 FROM dbo.SoftwareAssets
+            WHERE EmployeeID = @EmployeeID
+        )
+
+        AND NOT EXISTS
+        (
+            SELECT 1 FROM dbo.UserAccounts
+            WHERE EmployeeID = @EmployeeID
+        )";
+
+            using (SqlConnection connection =
+                new SqlConnection(connectionString))
+            {
+                using (SqlCommand command =
+                    new SqlCommand(query, connection))
+                {
+                    command.CommandTimeout = 15;
+
+                    command.Parameters.Add(
+                        "@EmployeeID",
+                        SqlDbType.Int).Value = employeeID;
+
+                    await connection.OpenAsync();
+
+                    int rowsAffected =
+                        await command.ExecuteNonQueryAsync();
+
+                    return rowsAffected == 1;
+                }
+            }
+        }
+
         // Determine whether another employee uses this email address
         public async Task<bool> EmailExistsAsync(
             string emailAddress, int employeeID = 0)

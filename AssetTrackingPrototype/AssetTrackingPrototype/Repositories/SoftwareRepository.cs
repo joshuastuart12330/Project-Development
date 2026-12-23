@@ -137,6 +137,43 @@ namespace AssetTrackingPrototype.Repositories
             }
         }
 
+        // Update an existing software asset
+        public async Task<bool> UpdateSoftwareAsync(SoftwareAsset software)
+        {
+            const string query = @"
+        UPDATE dbo.SoftwareAssets
+        SET
+            OperatingSystemName = @OperatingSystemName,
+            Version = @Version,
+            Manufacturer = @Manufacturer,
+            EmployeeID = @EmployeeID
+        WHERE SoftwareAssetID = @SoftwareAssetID";
+
+            using (SqlConnection connection =
+                new SqlConnection(connectionString))
+            {
+                using (SqlCommand command =
+                    new SqlCommand(query, connection))
+                {
+                    command.CommandTimeout = 15;
+
+                    AddSoftwareParameters(command, software);
+
+                    command.Parameters.Add(
+                        "@SoftwareAssetID",
+                        SqlDbType.Int).Value =
+                        software.SoftwareAssetID;
+
+                    await connection.OpenAsync();
+
+                    int rowsAffected =
+                        await command.ExecuteNonQueryAsync();
+
+                    return rowsAffected == 1;
+                }
+            }
+        }
+
         // Reuse SQL parameters for software registration and editing
         private void AddSoftwareParameters(
             SqlCommand command, SoftwareAsset software)

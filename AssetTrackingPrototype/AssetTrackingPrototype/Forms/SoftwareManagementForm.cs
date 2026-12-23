@@ -32,6 +32,8 @@ namespace AssetTrackingPrototype.Forms
 
             btnAdd.Click += btnAdd_Click;
 
+            btnEdit.Click += btnEdit_Click;
+
             btnRefresh.Click += btnRefresh_Click;
 
             btnClose.Click += btnClose_Click;
@@ -263,6 +265,34 @@ namespace AssetTrackingPrototype.Forms
                 {
                     txtSearch.Clear();
 
+                    await LoadSoftwareAsync();
+                }
+            }
+        }
+
+        private async void btnEdit_Click(object sender, EventArgs e)
+        {
+            SoftwareAsset selectedSoftware = GetSelectedSoftware();
+
+            if (selectedSoftware == null)
+            {
+                MessageBox.Show(
+                    "Please select a software asset to edit.",
+                    "No Software Selected",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                return;
+            }
+
+            using (SoftwareForm softwareForm =
+                new SoftwareForm(selectedSoftware))
+            {
+                softwareForm.StartPosition =
+                    FormStartPosition.CenterParent;
+
+                if (softwareForm.ShowDialog(this) == DialogResult.OK)
+                {
                     await LoadSoftwareAsync();
                 }
             }

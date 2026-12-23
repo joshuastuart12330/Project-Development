@@ -25,6 +25,8 @@ namespace AssetTrackingPrototype.Forms
         private bool isSaving;
         private bool isScanning;
         private bool employeesLoaded;
+        private readonly SoftwareAsset editingSoftware;
+        private bool isEditMode => editingSoftware != null;
 
         public SoftwareForm()
         {
@@ -46,9 +48,51 @@ namespace AssetTrackingPrototype.Forms
             FormClosing += SoftwareForm_FormClosing;
         }
 
-        private async void SoftwareForm_Shown(
-            object sender, EventArgs e)
+        // Constructor for editing existing software
+        public SoftwareForm(SoftwareAsset software) : this()
         {
+            editingSoftware = software ??
+                throw new ArgumentNullException(nameof(software));
+        }
+
+        private async void SoftwareForm_Shown(object sender, EventArgs e)
+        {
+            if (isEditMode)
+            {
+                Text = "ScottishGlen - Edit Software";
+
+                lblTitle.Text = "Edit Software";
+
+                lblSubtitle.Text =
+                    "Update the software details below.";
+
+                btnSave.Text = "Save Changes";
+
+                btnScan.Enabled = false;
+
+                txtOSName.Text =
+                    editingSoftware.OperatingSystemName;
+
+                txtVersion.Text =
+                    editingSoftware.Version;
+
+                txtManufacturer.Text =
+                    editingSoftware.Manufacturer;
+            }
+            else
+            {
+                Text = "ScottishGlen - Add Software";
+
+                lblTitle.Text = "Add Software";
+
+                lblSubtitle.Text =
+                    "Scan this computer or enter the software details manually.";
+
+                btnSave.Text = "Save Software";
+
+                btnScan.Enabled = true;
+            }
+
             await LoadEmployeesAsync();
         }
 
@@ -92,7 +136,15 @@ namespace AssetTrackingPrototype.Forms
 
                 cmbEmployee.DataSource = employeeList;
 
-                cmbEmployee.SelectedIndex = -1;
+                if (isEditMode)
+                {
+                    cmbEmployee.SelectedValue =
+                        editingSoftware.EmployeeID;
+                }
+                else
+                {
+                    cmbEmployee.SelectedIndex = -1;
+                }
 
                 employeesLoaded = true;
 
@@ -269,10 +321,15 @@ namespace AssetTrackingPrototype.Forms
         }
 
         // Create a software object from the form values
+        // Create a software object from the form values
         private SoftwareAsset GetSoftwareDetails()
         {
             return new SoftwareAsset
             {
+                SoftwareAssetID = isEditMode
+                    ? editingSoftware.SoftwareAssetID
+                    : 0,
+
                 OperatingSystemName = txtOSName.Text.Trim(),
 
                 Version = txtVersion.Text.Trim(),
@@ -285,8 +342,7 @@ namespace AssetTrackingPrototype.Forms
         }
 
         // Save software to the database
-        private async void btnSave_Click(
-            object sender, EventArgs e)
+        private async void btnSave_Click(object sender, EventArgs e)
         {
             if (isSaving || isScanning || !employeesLoaded)
                 return;
@@ -296,21 +352,53 @@ namespace AssetTrackingPrototype.Forms
 
             SoftwareAsset software = GetSoftwareDetails();
 
+            // Warn when editing software linked to hardware
+            if (isEditMode && editingSoftware.InstallationCount > 0)
+            {
+                DialogResult confirmation = MessageBox.Show(
+                    "This software is linked to " +
+                    editingSoftware.InstallationCount +
+                    " hardware asset(s).\n\n" +
+                    "Changes will affect the software details " +
+                    "displayed for all linked hardware.\n\n" +
+                    "Do you want to continue?",
+                    "Confirm Software Update",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Warning,
+                    MessageBoxDefaultButton.Button2);
+
+                if (confirmation != DialogResult.Yes)
+                    return;
+            }
+
             isSaving = true;
 
             SetControlsEnabled(false);
 
             try
             {
-                bool successful =
-                    await softwareRepository.AddSoftwareAsync(
-                        software);
+                bool successful;
+
+                if (isEditMode)
+                {
+                    successful =
+                        await softwareRepository.UpdateSoftwareAsync(
+                            software);
+                }
+                else
+                {
+                    successful =
+                        await softwareRepository.AddSoftwareAsync(
+                            software);
+                }
 
                 if (successful)
                 {
                     MessageBox.Show(
-                        "Software asset registered successfully.",
-                        "Registration Successful",
+                        isEditMode
+                            ? "Software asset updated successfully."
+                            : "Software asset registered successfully.",
+                        "Success",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Information);
 
@@ -323,8 +411,9 @@ namespace AssetTrackingPrototype.Forms
                 else
                 {
                     MessageBox.Show(
-                        "The software asset could not be saved.",
-                        "Registration Failed",
+                        "The software record could not be saved. " +
+                        "Please refresh and try again.",
+                        "Save Failed",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Warning);
                 }
@@ -333,7 +422,7 @@ namespace AssetTrackingPrototype.Forms
             {
                 MessageBox.Show(
                     "The selected employee is no longer available. " +
-                    "Please reopen the form and select another employee.",
+                    "Please select another employee.",
                     "Invalid Employee",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Warning);
@@ -341,7 +430,7 @@ namespace AssetTrackingPrototype.Forms
             catch (SqlException)
             {
                 MessageBox.Show(
-                    "Unable to register software. " +
+                    "Unable to save the software asset. " +
                     "Please check your database connection.",
                     "Database Error",
                     MessageBoxButtons.OK,
@@ -352,7 +441,7 @@ namespace AssetTrackingPrototype.Forms
                 MessageBox.Show(
                     "An unexpected error occurred while " +
                     "saving the software asset.",
-                    "Registration Error",
+                    "Save Error",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
             }
@@ -376,7 +465,7 @@ namespace AssetTrackingPrototype.Forms
 
             cmbEmployee.Enabled = enabled;
 
-            btnScan.Enabled = enabled;
+            btnScan.Enabled = enabled && !isEditMode;
             btnSave.Enabled = enabled && employeesLoaded;
             btnCancel.Enabled = enabled;
         }

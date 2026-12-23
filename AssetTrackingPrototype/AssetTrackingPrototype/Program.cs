@@ -1,8 +1,8 @@
 ﻿using System;
+using System.IO;
+using System.Security.Cryptography;
 using System.Windows.Forms;
 using AssetTrackingPrototype.Forms;
-using System.Security.Cryptography;
-using System.IO;
 using AssetTrackingPrototype.Security;
 
 namespace AssetTrackingPrototype
@@ -18,7 +18,7 @@ namespace AssetTrackingPrototype
 
             try
             {
-                // Confirm database credentials are configured
+                // Check local database credential configuration
                 DatabaseConfig.GetConnectionString();
             }
             catch (Exception ex) when (
@@ -38,7 +38,35 @@ namespace AssetTrackingPrototype
                 return;
             }
 
-            Application.Run(new DashboardForm());
+            UserSession session;
+
+            // Require successful authentication
+            using (LoginForm loginForm = new LoginForm())
+            {
+                if (loginForm.ShowDialog() != DialogResult.OK)
+                    return;
+
+                session = loginForm.AuthenticatedUser;
+            }
+
+            if (session == null)
+                return;
+
+            // Allow IT employees to access the administrator dashboard
+            if (session.IsAdministrator)
+            {
+                Application.Run(new DashboardForm(session));
+            }
+            else
+            {
+                MessageBox.Show(
+                    "Authentication successful.\n\n" +
+                    "Welcome, " + session.FullName + ".\n\n" +
+                    "Employee asset access is currently unavailable.",
+                    "Employee Login",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+            }
         }
     }
 }

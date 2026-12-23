@@ -4,30 +4,49 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using AssetTrackingPrototype.Models;
 using AssetTrackingPrototype.Repositories;
+using AssetTrackingPrototype.Security;
 
 namespace AssetTrackingPrototype.Forms
 {
     public partial class DashboardForm : Form
     {
+        private readonly UserSession currentUser;
         private readonly DashboardRepository dashboardRepository =
             new DashboardRepository();
 
         private bool isLoading;
 
-        public DashboardForm()
+        public DashboardForm(UserSession session)
         {
+            if (session == null)
+                throw new ArgumentNullException(nameof(session));
+
+            if (!session.IsAdministrator)
+            {
+                throw new UnauthorizedAccessException(
+                    "Administrator access is required.");
+            }
+
             InitializeComponent();
 
-            // Register dashboard events
+            currentUser = session;
+
             Shown += DashboardForm_Shown;
 
             btnDashboard.Click += btnDashboard_Click;
+
             btnHardware.Click += btnHardware_Click;
-            btnEmployees.Click += btnEmployees_Click;
-            btnInstallations.Click += btnInstallations_Click;
-            btnAddHardware.Click += btnAddHardware_Click;
+
             btnSoftware.Click += btnSoftware_Click;
+
+            btnEmployees.Click += btnEmployees_Click;
+
+            btnInstallations.Click += btnInstallations_Click;
+
+            btnAddHardware.Click += btnAddHardware_Click;
+
             btnRefresh.Click += btnRefresh_Click;
+
             btnExit.Click += btnExit_Click;
         }
 
@@ -58,6 +77,11 @@ namespace AssetTrackingPrototype.Forms
 
         private async void DashboardForm_Shown(object sender, EventArgs e)
         {
+            lblSubtitle.Text =
+                "Signed in as " +
+                currentUser.FullName +
+                " | IT Administrator";
+
             await LoadDashboardAsync();
         }
 

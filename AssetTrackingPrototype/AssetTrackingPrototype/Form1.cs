@@ -24,7 +24,12 @@ namespace AssetTrackingPrototype
         public Form1()
         {
             AuthorisationService.RequireAdministrator();
+
             InitializeComponent();
+
+            AcceptButton = button2;
+
+            CancelButton = btnCancel;
         }
 
         // Open the form in edit mode
@@ -60,19 +65,17 @@ namespace AssetTrackingPrototype
             txtAssetType.MaxLength = 100;
             txtIPAddress.MaxLength = 45;
             txtComment.MaxLength = 0;
-            txtSystemName.Width = 220;
-            txtModel.Width = 220;
-            txtManufacturer.Width = 220;
-            txtAssetType.Width = 220;
-            txtIPAddress.Width = 220;
 
             if (isEditMode)
             {
-                Text = "ScottishGlen - Edit Hardware Asset";
+                Text = "ScottishGlen - Edit Hardware";
 
-                label2.Text = "Edit Asset Details";
+                label2.Text = "Edit Hardware";
 
-                button2.Text = "Save";
+                lblInstructions.Text =
+                    "Update the hardware details and save your changes.";
+
+                button2.Text = "Save Changes";
 
                 button1.Enabled = false;
 
@@ -80,11 +83,14 @@ namespace AssetTrackingPrototype
             }
             else
             {
-                Text = "ScottishGlen - Add Hardware Asset";
+                Text = "ScottishGlen - Add Hardware";
 
-                label2.Text = "Add Asset Details";
+                label2.Text = "Add Hardware";
 
-                button2.Text = "Add";
+                lblInstructions.Text =
+                    "Scan this computer or enter the hardware details manually.";
+
+                button2.Text = "Save Hardware";
 
                 button1.Enabled = true;
 

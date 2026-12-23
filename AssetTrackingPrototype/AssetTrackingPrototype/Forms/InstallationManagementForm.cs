@@ -34,7 +34,8 @@ namespace AssetTrackingPrototype.Forms
 
             btnClose.Click += btnClose_Click;
 
-            btnAdd.Enabled = false;
+            btnAdd.Click += btnAdd_Click;
+
             btnRemove.Enabled = false;
         }
 
@@ -115,6 +116,7 @@ namespace AssetTrackingPrototype.Forms
             isLoading = true;
 
             btnRefresh.Enabled = false;
+            btnAdd.Enabled = false;
             txtSearch.Enabled = false;
 
             lblStatus.Text = "Loading installations...";
@@ -156,6 +158,7 @@ namespace AssetTrackingPrototype.Forms
                 if (!IsDisposed && !Disposing)
                 {
                     btnRefresh.Enabled = true;
+                    btnAdd.Enabled = true;
                     txtSearch.Enabled = true;
                 }
             }
@@ -240,6 +243,23 @@ namespace AssetTrackingPrototype.Forms
 
             return dgvInstallations.SelectedRows[0]
                 .DataBoundItem as Installation;
+        }
+
+        private async void btnAdd_Click(object sender, EventArgs e)
+        {
+            using (InstallationForm installationForm =
+                new InstallationForm())
+            {
+                installationForm.StartPosition =
+                    FormStartPosition.CenterParent;
+
+                if (installationForm.ShowDialog(this) == DialogResult.OK)
+                {
+                    txtSearch.Clear();
+
+                    await LoadInstallationsAsync();
+                }
+            }
         }
 
         private async void btnRefresh_Click(

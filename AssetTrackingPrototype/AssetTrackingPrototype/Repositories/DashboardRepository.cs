@@ -31,7 +31,7 @@ namespace AssetTrackingPrototype.Repositories
                 new SqlConnection(connectionString))
             {
                 using (SqlCommand command =
-                    new SqlCommand(query, connection))
+                    AuthorisationService.CreateAdminCommand(query, connection))
                 {
                     command.CommandTimeout = 15;
 

@@ -23,7 +23,8 @@ namespace AssetTrackingPrototype
     public partial class Form1 : Form
     {
         private readonly HardwareService hardwareService = new HardwareService();
-        private readonly HardwareRepository hardwareRepository =new HardwareRepository();
+        private readonly HardwareRepository hardwareRepository = new HardwareRepository();
+        private readonly EmployeeRepository employeeRepository = new EmployeeRepository();
         private readonly HardwareAsset editingAsset;
         private bool isEditMode => editingAsset != null;
         public Form1()
@@ -38,9 +39,22 @@ namespace AssetTrackingPrototype
                 throw new ArgumentNullException(nameof(asset));
         }
 
-        private void Form1_Load(object sender, EventArgs e)
+        private async void Form1_Load(object sender, EventArgs e)
         {
-            LoadEmployees();
+            button2.Enabled = false;
+
+            bool loaded = await LoadEmployeesAsync();
+
+            if (IsDisposed || Disposing)
+                return;
+
+            if (!loaded)
+            {
+                Close();
+                return;
+            }
+
+            button2.Enabled = true;
 
             dtpPurchaseDate.MaxDate = DateTime.Today;
 
@@ -129,104 +143,174 @@ namespace AssetTrackingPrototype
             }
         }
 
-        private void LoadEmployees()
+        private async Task<bool> LoadEmployeesAsync()
         {
             try
             {
-                using (EmployeesTableAdapter adapter =new EmployeesTableAdapter())
+                var employees =
+                    await employeeRepository.GetAllEmployeesAsync();
+
+                if (IsDisposed || Disposing)
+                    return false;
+
+                var employeeList = employees
+                    .Select(employee => new
+                    {
+                        employee.EmployeeID,
+
+                        DisplayName =
+                            employee.FullName + " (" +
+                            employee.EmailAddress + ")"
+                    })
+                    .ToList();
+
+                cmbEmployee.DisplayMember = "DisplayName";
+
+                cmbEmployee.ValueMember = "EmployeeID";
+
+                cmbEmployee.DataSource = employeeList;
+
+                cmbEmployee.SelectedIndex = -1;
+
+                if (employeeList.Count == 0)
                 {
-                    adapter.Connection.ConnectionString =
-                        DatabaseConfig.GetConnectionString();
+                    MessageBox.Show(
+                        "Please register an employee first.",
+                        "No Employees Available",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
 
-                    var employees = adapter.GetData()
-                                        .OrderBy(employee => employee.LastName)
-                        .ThenBy(employee => employee.FirstName)
-                        .Select(employee => new
-                        {
-                            employee.EmployeeID,
-                            FullName = employee.FirstName + " " +
-                                       employee.LastName + " (" +
-                                       employee.EmailAddress + ")"
-                        })
-                        .ToList();
-
-                    cmbEmployee.DisplayMember = "FullName";
-                    cmbEmployee.ValueMember = "EmployeeID";
-                    cmbEmployee.DataSource = employees;
-                    cmbEmployee.SelectedIndex = -1;
+                    return false;
                 }
+
+                return true;
+            }
+            catch (UnauthorizedAccessException)
+            {
+                MessageBox.Show(
+                    "Administrator access is required.",
+                    "Access Denied",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                return false;
+            }
+            catch (SqlException ex) when (ex.Number == 51001)
+            {
+                MessageBox.Show(
+                    "Your administrator permissions are no longer valid.",
+                    "Access Denied",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                return false;
+            }
+            catch (Exception)
+            {
+                MessageBox.Show(
+                    "Unable to load employee information.",
+                    "Loading Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+
+                return false;
+            }
+        }
+
+        private async Task AddAssetAsync()
+        {
+            button2.Enabled = false;
+
+            try
+            {
+                HardwareAsset asset = new HardwareAsset
+                {
+                    SystemName = txtSystemName.Text.Trim(),
+
+                    Model = txtModel.Text.Trim(),
+
+                    Manufacturer = txtManufacturer.Text.Trim(),
+
+                    AssetType = txtAssetType.Text.Trim(),
+
+                    IPAddress = txtIPAddress.Text.Trim(),
+
+                    Notes = txtComment.Text.Trim(),
+
+                    EmployeeID =
+                        Convert.ToInt32(cmbEmployee.SelectedValue),
+
+                    PurchaseDate = dtpPurchaseDate.Checked
+                        ? dtpPurchaseDate.Value.Date
+                        : (DateTime?)null
+                };
+
+                bool successful =
+                    await hardwareRepository.AddHardwareAsync(asset);
+
+                if (IsDisposed || Disposing)
+                    return;
+
+                if (successful)
+                {
+                    MessageBox.Show(
+                        "Hardware asset registered successfully.",
+                        "Registration Successful",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
+
+                    DialogResult = DialogResult.OK;
+
+                    Close();
+                }
+                else
+                {
+                    MessageBox.Show(
+                        "The hardware asset could not be saved.",
+                        "Registration Failed",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+                }
+            }
+            catch (UnauthorizedAccessException)
+            {
+                MessageBox.Show(
+                    "Administrator access is required.",
+                    "Access Denied",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+            }
+            catch (SqlException ex) when (ex.Number == 51001)
+            {
+                MessageBox.Show(
+                    "Your administrator permissions are no longer valid.",
+                    "Access Denied",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
             }
             catch (SqlException)
             {
                 MessageBox.Show(
-                    "Unable to load employees. Please try again.",
+                    "Unable to save the hardware asset. " +
+                    "Please check your database connection.",
                     "Database Error",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
             }
-        }
-
-        private void AddAsset()
-        {
-            try
+            catch (Exception)
             {
-                mssql2500520DataSet myDB = new mssql2500520DataSet();
-                mssql2500520DataSetTableAdapters.AssetsTableAdapter assetTableAdapter = new mssql2500520DataSetTableAdapters.AssetsTableAdapter();
-                assetTableAdapter.Connection.ConnectionString =DatabaseConfig.GetConnectionString();
-                if (cmbEmployee.SelectedValue == null)
-                {
-                    MessageBox.Show("Please select a responsible employee.");
-                    return;
-                }
-
-                mssql2500520DataSet.AssetsRow newRow = myDB.Assets.NewAssetsRow();
-
-                // Read values from the form
-                newRow.SystemName = txtSystemName.Text.Trim();
-
-                newRow.Model = txtModel.Text.Trim();
-
-                newRow.Manufacturer = txtManufacturer.Text.Trim();
-
-                newRow.AssetType = txtAssetType.Text.Trim();
-
-                newRow.IPAddress = txtIPAddress.Text.Trim();
-
-                if (dtpPurchaseDate.Checked)
-                {
-                    newRow.PurchaseDate = dtpPurchaseDate.Value.Date;
-                }
-                else
-                {
-                    newRow.SetPurchaseDateNull();
-                }
-
-                newRow.Notes = txtComment.Text.Trim();
-
-                newRow.EmployeeID = (int)cmbEmployee.SelectedValue;
-
-                // Add the new row to the DataTable
-                myDB.Assets.AddAssetsRow(newRow);
-
-                // Save changes to the database
-                assetTableAdapter.Update(myDB.Assets);
-
                 MessageBox.Show(
-                    "Asset successfully added!",
-                    "Success",
+                    "An unexpected error occurred while saving.",
+                    "Registration Error",
                     MessageBoxButtons.OK,
-                    MessageBoxIcon.Information
-                );
-
+                    MessageBoxIcon.Error);
             }
-            catch (Exception ex)
+            finally
             {
-                MessageBox.Show(
-                    "Error adding asset: " + ex.Message,
-                    "Database Error",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error
-                );
+                if (!IsDisposed && !Disposing)
+                {
+                    button2.Enabled = true;
+                }
             }
         }
 
@@ -419,8 +503,7 @@ namespace AssetTrackingPrototype
             return isValid;
         }
 
-        private async void button2_Click(
-    object sender, EventArgs e)
+        private async void button2_Click(object sender, EventArgs e)
         {
             if (!ValidateAsset())
                 return;
@@ -431,7 +514,7 @@ namespace AssetTrackingPrototype
             }
             else
             {
-                AddAsset();
+                await AddAssetAsync();
             }
         }
 

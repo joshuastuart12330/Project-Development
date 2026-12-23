@@ -162,8 +162,10 @@
     <Compile Include="Repositories\HardwareRepository.cs" />
     <Compile Include="Repositories\InstallationRepository.cs" />
     <Compile Include="Repositories\SoftwareRepository.cs" />
+    <Compile Include="Security\AuthorisationService.cs" />
     <Compile Include="Security\DatabaseConfig.cs" />
     <Compile Include="Security\PasswordService.cs" />
+    <Compile Include="Security\SessionManager.cs" />
     <Compile Include="Security\UserSession.cs" />
     <Compile Include="Sevices\AuthenticationService.cs" />
     <Compile Include="Sevices\HardwareService.cs" />

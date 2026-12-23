@@ -40,7 +40,7 @@ namespace AssetTrackingPrototype.Repositories
                 new SqlConnection(connectionString))
             {
                 using (SqlCommand command =
-                    new SqlCommand(query, connection))
+                    AuthorisationService.CreateAdminCommand(query, connection))
                 {
                     command.CommandTimeout = 15;
 
@@ -55,6 +55,98 @@ namespace AssetTrackingPrototype.Repositories
 
                         return hardwareTable;
                     }
+                }
+            }
+        }
+
+        // Register hardware using an authorised database command
+        public async Task<bool> AddHardwareAsync(HardwareAsset asset)
+        {
+            const string query = @"
+        INSERT INTO dbo.Assets
+        (
+            SystemName,
+            Model,
+            Manufacturer,
+            AssetType,
+            IPAddress,
+            PurchaseDate,
+            Notes,
+            EmployeeID
+        )
+        VALUES
+        (
+            @SystemName,
+            @Model,
+            @Manufacturer,
+            @AssetType,
+            @IPAddress,
+            @PurchaseDate,
+            @Notes,
+            @EmployeeID
+        )";
+
+            using (SqlConnection connection =
+                new SqlConnection(connectionString))
+            {
+                using (SqlCommand command =
+                    AuthorisationService.CreateAdminCommand(
+                        query, connection))
+                {
+                    command.Parameters.Add(
+                        "@SystemName",
+                        SqlDbType.NVarChar, 255).Value =
+                        asset.SystemName;
+
+                    command.Parameters.Add(
+                        "@Model",
+                        SqlDbType.NVarChar, 255).Value =
+                        string.IsNullOrWhiteSpace(asset.Model)
+                            ? (object)DBNull.Value
+                            : asset.Model;
+
+                    command.Parameters.Add(
+                        "@Manufacturer",
+                        SqlDbType.NVarChar, 255).Value =
+                        string.IsNullOrWhiteSpace(asset.Manufacturer)
+                            ? (object)DBNull.Value
+                            : asset.Manufacturer;
+
+                    command.Parameters.Add(
+                        "@AssetType",
+                        SqlDbType.NVarChar, 100).Value =
+                        asset.AssetType;
+
+                    command.Parameters.Add(
+                        "@IPAddress",
+                        SqlDbType.VarChar, 45).Value =
+                        string.IsNullOrWhiteSpace(asset.IPAddress)
+                            ? (object)DBNull.Value
+                            : asset.IPAddress;
+
+                    command.Parameters.Add(
+                        "@PurchaseDate",
+                        SqlDbType.Date).Value =
+                        (object)asset.PurchaseDate ?? DBNull.Value;
+
+                    command.Parameters.Add(
+                        "@Notes",
+                        SqlDbType.NVarChar, -1).Value =
+                        string.IsNullOrWhiteSpace(asset.Notes)
+                            ? (object)DBNull.Value
+                            : asset.Notes;
+
+                    command.Parameters.Add(
+                        "@EmployeeID",
+                        SqlDbType.Int).Value =
+                        asset.EmployeeID;
+
+                    await connection.OpenAsync();
+
+                    int rowsAffected =
+                        await command.ExecuteNonQueryAsync();
+
+                    return rowsAffected == 1;
                 }
             }
         }
@@ -79,7 +171,7 @@ namespace AssetTrackingPrototype.Repositories
                 new SqlConnection(connectionString))
             {
                 using (SqlCommand command =
-                    new SqlCommand(query, connection))
+                    AuthorisationService.CreateAdminCommand(query, connection))
                 {
                     command.CommandTimeout = 15;
 
@@ -148,7 +240,7 @@ namespace AssetTrackingPrototype.Repositories
                 new SqlConnection(connectionString))
             {
                 using (SqlCommand command =
-                    new SqlCommand(query, connection))
+                    AuthorisationService.CreateAdminCommand(query, connection))
                 {
                     command.CommandTimeout = 15;
 

@@ -51,16 +51,26 @@ namespace AssetTrackingPrototype
             if (session == null)
                 return;
 
-            // Route users according to their department
-            if (session.IsAdministrator)
+            // Establish the authenticated session
+            SessionManager.StartSession(session);
+
+            try
             {
-                Application.Run(
-                    new DashboardForm(session));
+                if (session.IsAdministrator)
+                {
+                    Application.Run(
+                        new DashboardForm(session));
+                }
+                else
+                {
+                    Application.Run(
+                        new EmployeeDashboardForm(session));
+                }
             }
-            else
+            finally
             {
-                Application.Run(
-                    new EmployeeDashboardForm(session));
+                // Clear session information when the application closes
+                SessionManager.EndSession();
             }
         }
     }

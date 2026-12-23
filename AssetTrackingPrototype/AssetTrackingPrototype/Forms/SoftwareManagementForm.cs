@@ -41,6 +41,15 @@ namespace AssetTrackingPrototype.Forms
             btnRefresh.Click += btnRefresh_Click;
 
             btnClose.Click += btnClose_Click;
+
+            Button btnCheck = new Button
+            {
+                Text = "Check Vulnerabilities",
+                Location = new System.Drawing.Point(1160, 135),
+                Size = new System.Drawing.Size(185, 40)
+            };
+            btnCheck.Click += btnCheck_Click;
+            Controls.Add(btnCheck);
         }
 
         private async void SoftwareManagementForm_Shown(
@@ -459,10 +468,31 @@ namespace AssetTrackingPrototype.Forms
             await LoadSoftwareAsync();
         }
 
+        private void btnCheck_Click(object sender, EventArgs e)
+        {
+            SoftwareAsset selected = GetSelectedSoftware();
+
+            if (selected == null)
+            {
+                MessageBox.Show("Please select a software asset to check.");
+                return;
+            }
+
+            using (VulnerabilityForm form = new VulnerabilityForm(selected))
+            {
+                form.ShowDialog(this);
+            }
+        }
+
         private void btnClose_Click(
             object sender, EventArgs e)
         {
             Close();
+        }
+
+        private void SoftwareManagementForm_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

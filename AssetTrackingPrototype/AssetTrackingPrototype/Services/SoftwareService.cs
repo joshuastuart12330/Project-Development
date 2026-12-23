@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Management;
+using Microsoft.Win32;
 using AssetTrackingPrototype.Models;
 
 namespace AssetTrackingPrototype.Services
@@ -32,6 +33,14 @@ namespace AssetTrackingPrototype.Services
                                 Manufacturer =
                                     os["Manufacturer"]?.ToString().Trim() ?? ""
                             };
+
+                            // WMI omits the update revision, which NVD needs
+                            object revision = Registry.GetValue(
+                                @"HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion",
+                                "UBR", null);
+
+                            if (revision != null)
+                                software.Version += "." + revision;
 
                             return software;
                         }

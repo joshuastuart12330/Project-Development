@@ -196,11 +196,12 @@
             this.Controls.Add(this.lblTitle);
             this.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.Location = new System.Drawing.Point(35, 195);
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.MinimumSize = new System.Drawing.Size(1374, 773);
             this.Name = "SoftwareManagementForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "ScottishGlen - Software Assets";
+            this.Load += new System.EventHandler(this.SoftwareManagementForm_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dgvSoftware)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();

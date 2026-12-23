@@ -1,0 +1,73 @@
+{
+  "format": 1,
+  "restore": {
+    "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype.Tests\\AssetTrackingPrototype.Tests.csproj": {}
+  },
+  "projects": {
+    "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype.Tests\\AssetTrackingPrototype.Tests.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype.Tests\\AssetTrackingPrototype.Tests.csproj",
+        "projectName": "AssetTrackingPrototype.Tests",
+        "projectPath": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype.Tests\\AssetTrackingPrototype.Tests.csproj",
+        "packagesPath": "C:\\Users\\joshu\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype.Tests\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\joshu\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net472"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net472": {
+            "framework": "net472",
+            "targetAlias": "net472",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "11.0.100"
+      },
+      "frameworks": {
+        "net472": {
+          "framework": "net472",
+          "targetAlias": "net472",
+          "dependencies": {
+            "Isopoh.Cryptography.Argon2": {
+              "target": "Package",
+              "version": "[2.0.0, )"
+            },
+            "MSTest.TestAdapter": {
+              "target": "Package",
+              "version": "[3.8.3, )"
+            },
+            "MSTest.TestFramework": {
+              "target": "Package",
+              "version": "[3.8.3, )"
+            },
+            "Microsoft.NET.Test.Sdk": {
+              "target": "Package",
+              "version": "[17.13.0, )"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.101\\RuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

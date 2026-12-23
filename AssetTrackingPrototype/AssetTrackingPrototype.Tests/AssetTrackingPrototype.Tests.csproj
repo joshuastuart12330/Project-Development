@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <IsTestProject>true</IsTestProject>
+    <IsPackable>false</IsPackable>
+    <AppDir>$(MSBuildProjectDirectory)/../AssetTrackingPrototype</AppDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.13.0" />
+    <PackageReference Include="MSTest.TestFramework" Version="3.8.3" />
+    <PackageReference Include="MSTest.TestAdapter" Version="3.8.3" />
+    <PackageReference Include="Isopoh.Cryptography.Argon2" Version="2.0.0" />
+    <Reference Include="System.Data" />
+  </ItemGroup>
+  <!-- Link the existing logic so tests work without a SQL login or UI startup. -->
+  <ItemGroup>
+    <Compile Include="$(AppDir)/Models/UserAccount.cs" Link="App/Models/UserAccount.cs" />
+    <Compile Include="$(AppDir)/Models/EmployeeDependencies.cs" Link="App/Models/EmployeeDependencies.cs" />
+    <Compile Include="$(AppDir)/Security/SessionManager.cs" Link="App/Security/SessionManager.cs" />
+    <Compile Include="$(AppDir)/Security/UserSession.cs" Link="App/Security/UserSession.cs" />
+    <Compile Include="$(AppDir)/Security/AuthorisationService.cs" Link="App/Security/AuthorisationService.cs" />
+    <Compile Include="$(AppDir)/Security/PasswordService.cs" Link="App/Security/PasswordService.cs" />
+    <Compile Include="$(AppDir)/Validation/EmployeeValidator.cs" Link="App/Validation/EmployeeValidator.cs" />
+    <Compile Include="$(AppDir)/Validation/SoftwareValidator.cs" Link="App/Validation/SoftwareValidator.cs" />
+    <Compile Include="$(AppDir)/Validation/PasswordValidator.cs" Link="App/Validation/PasswordValidator.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="Exists('$(AppDir)/Validation/HardwareValidator.cs')">
+    <Compile Include="$(AppDir)/Validation/HardwareValidator.cs" Link="App/Validation/HardwareValidator.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="Exists('$(AppDir)/Validation/SeverityValidator.cs')">
+    <Compile Include="$(AppDir)/Validation/SeverityValidator.cs" Link="App/Validation/SeverityValidator.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="HardwareTests.cs" Condition="!Exists('$(AppDir)/Validation/HardwareValidator.cs')" />
+    <Compile Remove="SeverityTests.cs" Condition="!Exists('$(AppDir)/Validation/SeverityValidator.cs')" />
+  </ItemGroup>
+</Project>

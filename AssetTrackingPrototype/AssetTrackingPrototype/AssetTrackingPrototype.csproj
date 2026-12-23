@@ -159,7 +159,7 @@
     <Compile Include="Repositories\AuthenticationRepository.cs" />
     <Compile Include="Repositories\DashboardRepository.cs" />
     <Compile Include="Repositories\EmployeeAssetRepository.cs" />
-    <Compile Include="Repositories\EmployeeRespository.cs" />
+    <Compile Include="Repositories\EmployeeRepository.cs" />
     <Compile Include="Repositories\HardwareRepository.cs" />
     <Compile Include="Repositories\InstallationRepository.cs" />
     <Compile Include="Repositories\SoftwareRepository.cs" />
@@ -168,9 +168,9 @@
     <Compile Include="Security\PasswordService.cs" />
     <Compile Include="Security\SessionManager.cs" />
     <Compile Include="Security\UserSession.cs" />
-    <Compile Include="Sevices\AuthenticationService.cs" />
-    <Compile Include="Sevices\HardwareService.cs" />
-    <Compile Include="Sevices\SoftwareService.cs" />
+    <Compile Include="Services\AuthenticationService.cs" />
+    <Compile Include="Services\HardwareService.cs" />
+    <Compile Include="Services\SoftwareService.cs" />
     <Compile Include="Validation\EmployeeValidator.cs" />
     <Compile Include="Validation\PasswordValidator.cs" />
     <Compile Include="Validation\SoftwareValidator.cs" />

@@ -64,10 +64,9 @@
             // 
             // txtSystemName
             // 
-            this.txtSystemName.AutoSize = true;
             this.txtSystemName.Location = new System.Drawing.Point(62, 60);
             this.txtSystemName.Name = "txtSystemName";
-            this.txtSystemName.Size = new System.Drawing.Size(0, 13);
+            this.txtSystemName.Size = new System.Drawing.Size(0, 20);
             this.txtSystemName.TabIndex = 6;
             // 
             // label2
@@ -82,34 +81,30 @@
             // 
             // txtModel
             // 
-            this.txtModel.AutoSize = true;
             this.txtModel.Location = new System.Drawing.Point(62, 102);
             this.txtModel.Name = "txtModel";
-            this.txtModel.Size = new System.Drawing.Size(0, 13);
+            this.txtModel.Size = new System.Drawing.Size(0, 20);
             this.txtModel.TabIndex = 8;
             // 
             // txtManufacturer
             // 
-            this.txtManufacturer.AutoSize = true;
             this.txtManufacturer.Location = new System.Drawing.Point(62, 142);
             this.txtManufacturer.Name = "txtManufacturer";
-            this.txtManufacturer.Size = new System.Drawing.Size(0, 13);
+            this.txtManufacturer.Size = new System.Drawing.Size(0, 20);
             this.txtManufacturer.TabIndex = 9;
             // 
             // txtAssetType
             // 
-            this.txtAssetType.AutoSize = true;
             this.txtAssetType.Location = new System.Drawing.Point(62, 180);
             this.txtAssetType.Name = "txtAssetType";
-            this.txtAssetType.Size = new System.Drawing.Size(0, 13);
+            this.txtAssetType.Size = new System.Drawing.Size(0, 20);
             this.txtAssetType.TabIndex = 10;
             // 
             // txtIPAddress
             // 
-            this.txtIPAddress.AutoSize = true;
             this.txtIPAddress.Location = new System.Drawing.Point(62, 218);
             this.txtIPAddress.Name = "txtIPAddress";
-            this.txtIPAddress.Size = new System.Drawing.Size(0, 13);
+            this.txtIPAddress.Size = new System.Drawing.Size(0, 20);
             this.txtIPAddress.TabIndex = 11;
             // 
             // txtComment
@@ -156,7 +151,6 @@
             this.label4.Size = new System.Drawing.Size(161, 13);
             this.label4.TabIndex = 18;
             this.label4.Text = "Responsible Employee (required)";
-            this.label4.Click += new System.EventHandler(this.label4_Click);
             // 
             // button2
             // 
@@ -194,7 +188,6 @@
             this.label6.Size = new System.Drawing.Size(36, 13);
             this.label6.TabIndex = 22;
             this.label6.Text = "Model";
-            this.label6.Click += new System.EventHandler(this.label6_Click);
             // 
             // label7
             // 
@@ -204,7 +197,6 @@
             this.label7.Size = new System.Drawing.Size(70, 13);
             this.label7.TabIndex = 23;
             this.label7.Text = "Manufacturer";
-            this.label7.Click += new System.EventHandler(this.label7_Click);
             // 
             // label8
             // 

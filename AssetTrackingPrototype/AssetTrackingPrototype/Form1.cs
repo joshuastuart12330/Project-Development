@@ -1,22 +1,15 @@
-﻿using AssetTrackingPrototype.mssql2500520DataSetTableAdapters;
+﻿using AssetTrackingPrototype.Models;
+using AssetTrackingPrototype.Repositories;
+using AssetTrackingPrototype.Security;
+using AssetTrackingPrototype.Services;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
-using System.Data.SqlTypes;
-using System.Drawing;
 using System.Linq;
 using System.Management;
 using System.Net;
-using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using AssetTrackingPrototype.Models;
-using AssetTrackingPrototype.Services;
-using AssetTrackingPrototype.Repositories;
-using AssetTrackingPrototype.Security;
 
 namespace AssetTrackingPrototype
 {
@@ -517,21 +510,6 @@ namespace AssetTrackingPrototype
             {
                 await AddAssetAsync();
             }
-        }
-
-        private void label4_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void label6_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void label7_Click(object sender, EventArgs e)
-        {
-
         }
     }
 }

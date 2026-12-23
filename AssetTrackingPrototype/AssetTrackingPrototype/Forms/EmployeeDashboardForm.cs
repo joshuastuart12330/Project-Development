@@ -35,8 +35,6 @@ namespace AssetTrackingPrototype.Forms
 
             btnMyAssets.Click += btnMyAssets_Click;
 
-            btnRefresh.Click += btnRefresh_Click;
-
             btnExit.Click += btnExit_Click;
         }
 

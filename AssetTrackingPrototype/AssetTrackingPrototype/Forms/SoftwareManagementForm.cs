@@ -129,6 +129,12 @@ namespace AssetTrackingPrototype.Forms
         // Retrieve software records from SQL Server
         private async Task LoadSoftwareAsync()
         {
+            if (!SessionManager.IsAuthenticated)
+            {
+                Close();
+
+                return;
+            }
             if (isLoading)
                 return;
 
@@ -156,19 +162,9 @@ namespace AssetTrackingPrototype.Forms
             }
             catch (SqlException ex) when (ex.Number == 51001)
             {
-                if (!IsDisposed && !Disposing)
-                {
-                    MessageBox.Show(
-                        "Your administrator permissions are no longer valid. " +
-                        "Please sign in again.",
-                        "Access Denied",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Warning);
+                AccessDeniedHelper.Handle(this);
 
-                    SessionManager.EndSession();
-
-                    Close();
-                }
+                return;
             }
             catch (SqlException)
             {

@@ -139,6 +139,7 @@
     <Compile Include="Forms\SoftwareManagementForm.Designer.cs">
       <DependentUpon>SoftwareManagementForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="Helpers\AccessDeniedHelper.cs" />
     <Compile Include="Helpers\GridStyleHelper.cs" />
     <Compile Include="Models\DashboardStatistics.cs" />
     <Compile Include="Models\Department.cs" />

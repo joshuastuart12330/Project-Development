@@ -92,13 +92,23 @@ namespace AssetTrackingPrototype.Forms
 
         private async Task LoadDashboardAsync()
         {
+            if (!SessionManager.IsAuthenticated ||
+                !ReferenceEquals(
+                    SessionManager.CurrentUser, currentUser))
+            {
+                DialogResult = DialogResult.Retry;
+
+                Close();
+
+                return;
+            }
+
             if (isLoading)
                 return;
 
             isLoading = true;
 
-            btnRefresh.Enabled = false;
-            btnAddHardware.Enabled = false;
+            SetNavigationEnabled(false);
 
             lblStatus.Text = "Loading dashboard...";
 
@@ -125,6 +135,22 @@ namespace AssetTrackingPrototype.Forms
                 lblStatus.Text =
                     "Last updated: " +
                     DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss");
+            }
+            catch (UnauthorizedAccessException)
+            {
+                if (!IsDisposed && !Disposing)
+                {
+                    MessageBox.Show(
+                        "Your session is no longer valid. " +
+                        "Please sign in again.",
+                        "Session Expired",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+
+                    DialogResult = DialogResult.Retry;
+
+                    Close();
+                }
             }
             catch (SqlException ex) when (ex.Number == 51001)
             {
@@ -162,14 +188,30 @@ namespace AssetTrackingPrototype.Forms
             {
                 isLoading = false;
 
-                if (!IsDisposed && !Disposing)
+                if (!IsDisposed && !Disposing &&
+                    SessionManager.IsAuthenticated)
                 {
-                    btnRefresh.Enabled = true;
-                    btnAddHardware.Enabled = true;
+                    SetNavigationEnabled(true);
                 }
             }
         }
 
+        private void SetNavigationEnabled(bool enabled)
+        {
+            btnDashboard.Enabled = enabled;
+
+            btnHardware.Enabled = enabled;
+
+            btnSoftware.Enabled = enabled;
+
+            btnEmployees.Enabled = enabled;
+
+            btnInstallations.Enabled = enabled;
+
+            btnAddHardware.Enabled = enabled;
+
+            btnRefresh.Enabled = enabled;
+        }
         private async void btnHardware_Click(object sender, EventArgs e)
         {
             using (HardwareManagementForm hardwareManagementForm =

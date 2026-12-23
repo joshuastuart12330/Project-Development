@@ -1,14 +1,15 @@
-﻿using System;
+﻿using AssetTrackingPrototype.Helpers;
+using AssetTrackingPrototype.Models;
+using AssetTrackingPrototype.Repositories;
+using AssetTrackingPrototype.Security;
+using AssetTrackingPrototype.Services;
+using AssetTrackingPrototype.Validation;
+using System;
 using System.Data.SqlClient;
 using System.Linq;
 using System.Management;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using AssetTrackingPrototype.Models;
-using AssetTrackingPrototype.Repositories;
-using AssetTrackingPrototype.Services;
-using AssetTrackingPrototype.Validation;
-using AssetTrackingPrototype.Security;
 
 namespace AssetTrackingPrototype.Forms
 {
@@ -151,6 +152,14 @@ namespace AssetTrackingPrototype.Forms
                 employeesLoaded = true;
 
                 btnSave.Enabled = !isScanning;
+            }
+            catch (SqlException ex) when (ex.Number == 51001)
+            {
+                isSaving = false;
+
+                AccessDeniedHelper.Handle(this);
+
+                return;
             }
             catch (SqlException)
             {

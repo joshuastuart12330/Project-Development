@@ -1,11 +1,12 @@
-﻿using System;
+﻿using AssetTrackingPrototype.Helpers;
+using AssetTrackingPrototype.Repositories;
+using AssetTrackingPrototype.Security;
+using System;
 using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using AssetTrackingPrototype.Repositories;
-using AssetTrackingPrototype.Security;
 
 namespace AssetTrackingPrototype.Forms
 {
@@ -133,6 +134,14 @@ namespace AssetTrackingPrototype.Forms
                 cmbSoftware.SelectedIndex = -1;
 
                 btnLink.Enabled = true;
+            }
+            catch (SqlException ex) when (ex.Number == 51001)
+            {
+                isSaving = false;
+
+                AccessDeniedHelper.Handle(this);
+
+                return;
             }
             catch (SqlException)
             {

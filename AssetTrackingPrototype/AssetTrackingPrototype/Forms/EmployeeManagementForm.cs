@@ -30,6 +30,10 @@ namespace AssetTrackingPrototype.Forms
 
             txtSearch.TextChanged += txtSearch_TextChanged;
 
+            btnAdd.Click += btnAdd_Click;
+
+            btnEdit.Click += btnEdit_Click;
+
             btnRefresh.Click += btnRefresh_Click;
 
             btnClose.Click += btnClose_Click;
@@ -99,6 +103,8 @@ namespace AssetTrackingPrototype.Forms
             isLoading = true;
 
             btnRefresh.Enabled = false;
+            btnAdd.Enabled = false;
+            btnEdit.Enabled = false;
             txtSearch.Enabled = false;
 
             lblStatus.Text = "Loading employees...";
@@ -139,6 +145,8 @@ namespace AssetTrackingPrototype.Forms
                 if (!IsDisposed && !Disposing)
                 {
                     btnRefresh.Enabled = true;
+                    btnAdd.Enabled = true;
+                    btnEdit.Enabled = employees.Count > 0;
                     txtSearch.Enabled = true;
                 }
             }
@@ -198,6 +206,50 @@ namespace AssetTrackingPrototype.Forms
 
             return dgvEmployees.SelectedRows[0]
                 .DataBoundItem as Employee;
+        }
+
+        private async void btnAdd_Click(object sender, EventArgs e)
+        {
+            using (EmployeeForm employeeForm = new EmployeeForm())
+            {
+                employeeForm.StartPosition =
+                    FormStartPosition.CenterParent;
+
+                if (employeeForm.ShowDialog(this) == DialogResult.OK)
+                {
+                    txtSearch.Clear();
+
+                    await LoadEmployeesAsync();
+                }
+            }
+        }
+
+        private async void btnEdit_Click(object sender, EventArgs e)
+        {
+            Employee selectedEmployee = GetSelectedEmployee();
+
+            if (selectedEmployee == null)
+            {
+                MessageBox.Show(
+                    "Please select an employee to edit.",
+                    "No Employee Selected",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                return;
+            }
+
+            using (EmployeeForm employeeForm =
+                new EmployeeForm(selectedEmployee))
+            {
+                employeeForm.StartPosition =
+                    FormStartPosition.CenterParent;
+
+                if (employeeForm.ShowDialog(this) == DialogResult.OK)
+                {
+                    await LoadEmployeesAsync();
+                }
+            }
         }
 
         private async void btnRefresh_Click(

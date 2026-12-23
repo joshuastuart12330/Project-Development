@@ -18,7 +18,6 @@ namespace AssetTrackingPrototype
 
             try
             {
-                // Check local database credential configuration
                 DatabaseConfig.GetConnectionString();
             }
             catch (Exception ex) when (
@@ -52,20 +51,16 @@ namespace AssetTrackingPrototype
             if (session == null)
                 return;
 
-            // Allow IT employees to access the administrator dashboard
+            // Route users according to their department
             if (session.IsAdministrator)
             {
-                Application.Run(new DashboardForm(session));
+                Application.Run(
+                    new DashboardForm(session));
             }
             else
             {
-                MessageBox.Show(
-                    "Authentication successful.\n\n" +
-                    "Welcome, " + session.FullName + ".\n\n" +
-                    "Employee asset access is currently unavailable.",
-                    "Employee Login",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information);
+                Application.Run(
+                    new EmployeeDashboardForm(session));
             }
         }
     }

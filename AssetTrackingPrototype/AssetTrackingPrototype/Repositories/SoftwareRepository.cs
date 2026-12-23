@@ -2,6 +2,7 @@
 using System.Data.SqlClient;
 using System.Threading.Tasks;
 using AssetTrackingPrototype.Models;
+using System.Data;
 
 namespace AssetTrackingPrototype.Repositories
 {
@@ -95,6 +96,70 @@ namespace AssetTrackingPrototype.Repositories
             }
 
             return softwareAssets;
+        }
+
+        // Register a new software asset
+        public async Task<bool> AddSoftwareAsync(SoftwareAsset software)
+        {
+            const string query = @"
+        INSERT INTO dbo.SoftwareAssets
+        (
+            OperatingSystemName,
+            Version,
+            Manufacturer,
+            EmployeeID
+        )
+        VALUES
+        (
+            @OperatingSystemName,
+            @Version,
+            @Manufacturer,
+            @EmployeeID
+        )";
+
+            using (SqlConnection connection =
+                new SqlConnection(connectionString))
+            {
+                using (SqlCommand command =
+                    new SqlCommand(query, connection))
+                {
+                    command.CommandTimeout = 15;
+
+                    AddSoftwareParameters(command, software);
+
+                    await connection.OpenAsync();
+
+                    int rowsAffected =
+                        await command.ExecuteNonQueryAsync();
+
+                    return rowsAffected == 1;
+                }
+            }
+        }
+
+        // Reuse SQL parameters for software registration and editing
+        private void AddSoftwareParameters(
+            SqlCommand command, SoftwareAsset software)
+        {
+            command.Parameters.Add(
+                "@OperatingSystemName",
+                SqlDbType.NVarChar, 150).Value =
+                software.OperatingSystemName;
+
+            command.Parameters.Add(
+                "@Version",
+                SqlDbType.NVarChar, 100).Value =
+                software.Version;
+
+            command.Parameters.Add(
+                "@Manufacturer",
+                SqlDbType.NVarChar, 100).Value =
+                software.Manufacturer;
+
+            command.Parameters.Add(
+                "@EmployeeID",
+                SqlDbType.Int).Value =
+                software.EmployeeID;
         }
     }
 }

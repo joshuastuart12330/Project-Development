@@ -24,3 +24,4 @@ C:\Users\joshu\Documents\GitHub\Project-Development\AssetTrackingPrototype\Asset
 C:\Users\joshu\Documents\GitHub\Project-Development\AssetTrackingPrototype\AssetTrackingPrototype\obj\Debug\AssetTrackingPrototype.Forms.EmployeeManagementForm.resources
 C:\Users\joshu\Documents\GitHub\Project-Development\AssetTrackingPrototype\AssetTrackingPrototype\obj\Debug\AssetTrackingPrototype.Forms.EmployeeForm.resources
 C:\Users\joshu\Documents\GitHub\Project-Development\AssetTrackingPrototype\AssetTrackingPrototype\obj\Debug\AssetTrackingPrototype.Forms.SoftwareManagementForm.resources
+C:\Users\joshu\Documents\GitHub\Project-Development\AssetTrackingPrototype\AssetTrackingPrototype\obj\Debug\AssetTrackingPrototype.Forms.SoftwareForm.resources

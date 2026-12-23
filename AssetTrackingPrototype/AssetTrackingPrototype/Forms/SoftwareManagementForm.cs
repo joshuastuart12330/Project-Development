@@ -30,6 +30,8 @@ namespace AssetTrackingPrototype.Forms
 
             txtSearch.TextChanged += txtSearch_TextChanged;
 
+            btnAdd.Click += btnAdd_Click;
+
             btnRefresh.Click += btnRefresh_Click;
 
             btnClose.Click += btnClose_Click;
@@ -127,6 +129,7 @@ namespace AssetTrackingPrototype.Forms
             isLoading = true;
 
             btnRefresh.Enabled = false;
+            btnAdd.Enabled = false;
             txtSearch.Enabled = false;
 
             lblStatus.Text = "Loading software assets...";
@@ -167,6 +170,7 @@ namespace AssetTrackingPrototype.Forms
                 if (!IsDisposed && !Disposing)
                 {
                     btnRefresh.Enabled = true;
+                    btnAdd.Enabled = true;
                     txtSearch.Enabled = true;
                 }
             }
@@ -246,6 +250,22 @@ namespace AssetTrackingPrototype.Forms
 
             return dgvSoftware.SelectedRows[0]
                 .DataBoundItem as SoftwareAsset;
+        }
+
+        private async void btnAdd_Click(object sender, EventArgs e)
+        {
+            using (SoftwareForm softwareForm = new SoftwareForm())
+            {
+                softwareForm.StartPosition =
+                    FormStartPosition.CenterParent;
+
+                if (softwareForm.ShowDialog(this) == DialogResult.OK)
+                {
+                    txtSearch.Clear();
+
+                    await LoadSoftwareAsync();
+                }
+            }
         }
 
         private async void btnRefresh_Click(

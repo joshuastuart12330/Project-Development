@@ -93,6 +93,12 @@
     <Compile Include="Forms\HardwareManagementForm.Designer.cs">
       <DependentUpon>HardwareManagementForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\SoftwareForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\SoftwareForm.Designer.cs">
+      <DependentUpon>SoftwareForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\SoftwareManagementForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -135,6 +141,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\HardwareManagementForm.resx">
       <DependentUpon>HardwareManagementForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\SoftwareForm.resx">
+      <DependentUpon>SoftwareForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\SoftwareManagementForm.resx">
       <DependentUpon>SoftwareManagementForm.cs</DependentUpon>

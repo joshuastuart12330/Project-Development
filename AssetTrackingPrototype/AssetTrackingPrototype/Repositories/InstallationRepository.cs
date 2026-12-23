@@ -183,5 +183,34 @@ namespace AssetTrackingPrototype.Repositories
                 }
             }
         }
+
+        // Remove an installation without deleting either asset
+        public async Task<bool> RemoveInstallationAsync(int installationID)
+        {
+            const string query = @"
+        DELETE FROM dbo.Installations
+        WHERE InstallationID = @InstallationID";
+
+            using (SqlConnection connection =
+                new SqlConnection(connectionString))
+            {
+                using (SqlCommand command =
+                    new SqlCommand(query, connection))
+                {
+                    command.CommandTimeout = 15;
+
+                    command.Parameters.Add(
+                        "@InstallationID",
+                        SqlDbType.Int).Value = installationID;
+
+                    await connection.OpenAsync();
+
+                    int rowsAffected =
+                        await command.ExecuteNonQueryAsync();
+
+                    return rowsAffected == 1;
+                }
+            }
+        }
     }
 }

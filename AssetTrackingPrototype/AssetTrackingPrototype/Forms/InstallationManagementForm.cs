@@ -36,7 +36,7 @@ namespace AssetTrackingPrototype.Forms
 
             btnAdd.Click += btnAdd_Click;
 
-            btnRemove.Enabled = false;
+            btnRemove.Click += btnRemove_Click;
         }
 
         private async void InstallationManagementForm_Shown(
@@ -117,6 +117,7 @@ namespace AssetTrackingPrototype.Forms
 
             btnRefresh.Enabled = false;
             btnAdd.Enabled = false;
+            btnRemove.Enabled = false;
             txtSearch.Enabled = false;
 
             lblStatus.Text = "Loading installations...";
@@ -159,6 +160,7 @@ namespace AssetTrackingPrototype.Forms
                 {
                     btnRefresh.Enabled = true;
                     btnAdd.Enabled = true;
+                    btnRemove.Enabled = installations.Count > 0;
                     txtSearch.Enabled = true;
                 }
             }
@@ -258,6 +260,127 @@ namespace AssetTrackingPrototype.Forms
                     txtSearch.Clear();
 
                     await LoadInstallationsAsync();
+                }
+            }
+        }
+
+        private async void btnRemove_Click(object sender, EventArgs e)
+        {
+            Installation selectedInstallation =
+                GetSelectedInstallation();
+
+            if (selectedInstallation == null)
+            {
+                MessageBox.Show(
+                    "Please select an installation link to remove.",
+                    "No Installation Selected",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                return;
+            }
+
+            // Confirm removal of the selected relationship
+            DialogResult confirmation = MessageBox.Show(
+                "Are you sure you want to remove this installation link?\n\n" +
+
+                "Hardware: " +
+                selectedInstallation.SystemName + "\n" +
+
+                "Software: " +
+                selectedInstallation.OperatingSystemName + "\n" +
+
+                "Version: " +
+                selectedInstallation.Version + "\n" +
+
+                "Responsible Employee: " +
+                selectedInstallation.ResponsibleEmployee + "\n" +
+
+                "Date Linked: " +
+                selectedInstallation.DateLinked.ToString(
+                    "dd/MM/yyyy HH:mm") +
+
+                "\n\nThe hardware and software records will be preserved." +
+
+                "\nOnly the installation link will be removed.",
+
+                "Confirm Installation Removal",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning,
+                MessageBoxDefaultButton.Button2);
+
+            if (confirmation != DialogResult.Yes)
+                return;
+
+            btnRemove.Enabled = false;
+            btnAdd.Enabled = false;
+            btnRefresh.Enabled = false;
+
+            txtSearch.Enabled = false;
+
+            try
+            {
+                bool removed =
+                    await installationRepository
+                        .RemoveInstallationAsync(
+                            selectedInstallation.InstallationID);
+
+                if (IsDisposed || Disposing)
+                    return;
+
+                if (removed)
+                {
+                    MessageBox.Show(
+                        "Installation link removed successfully.",
+                        "Removal Successful",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
+                }
+                else
+                {
+                    MessageBox.Show(
+                        "The installation link no longer exists. " +
+                        "It may have been removed by another user.",
+                        "Installation Not Found",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+                }
+
+                await LoadInstallationsAsync();
+            }
+            catch (SqlException)
+            {
+                if (!IsDisposed && !Disposing)
+                {
+                    MessageBox.Show(
+                        "Unable to remove the installation link. " +
+                        "Please check your database connection.",
+                        "Database Error",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
+                }
+            }
+            catch (Exception)
+            {
+                if (!IsDisposed && !Disposing)
+                {
+                    MessageBox.Show(
+                        "An unexpected error occurred while " +
+                        "removing the installation link.",
+                        "Removal Error",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
+                }
+            }
+            finally
+            {
+                if (!IsDisposed && !Disposing)
+                {
+                    btnRemove.Enabled = installations.Count > 0;
+                    btnAdd.Enabled = true;
+                    btnRefresh.Enabled = true;
+
+                    txtSearch.Enabled = true;
                 }
             }
         }

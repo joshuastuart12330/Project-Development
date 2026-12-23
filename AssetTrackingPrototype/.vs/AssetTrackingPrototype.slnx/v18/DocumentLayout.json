@@ -7,6 +7,10 @@
       "RelativeMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|solutionrelative:assettrackingprototype\\forms\\installationmanagementform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|c:\\users\\joshu\\documents\\github\\project-development\\assettrackingprototype\\assettrackingprototype\\repositories\\installationrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|solutionrelative:assettrackingprototype\\repositories\\installationrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|c:\\users\\joshu\\documents\\github\\project-development\\assettrackingprototype\\assettrackingprototype\\forms\\installationform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|solutionrelative:assettrackingprototype\\forms\\installationform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -25,10 +29,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|c:\\users\\joshu\\documents\\github\\project-development\\assettrackingprototype\\assettrackingprototype\\forms\\installationmanagementform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
       "RelativeMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|solutionrelative:assettrackingprototype\\forms\\installationmanagementform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|c:\\users\\joshu\\documents\\github\\project-development\\assettrackingprototype\\assettrackingprototype\\repositories\\installationrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|solutionrelative:assettrackingprototype\\repositories\\installationrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{90D77174-A03C-4FE8-B6DE-B36A103861BB}|AssetTrackingPrototype\\AssetTrackingPrototype.csproj|c:\\users\\joshu\\documents\\github\\project-development\\assettrackingprototype\\assettrackingprototype\\models\\installation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -174,7 +174,7 @@
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "InstallationForm.cs",
               "DocumentMoniker": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\InstallationForm.cs",
               "RelativeDocumentMoniker": "AssetTrackingPrototype\\Forms\\InstallationForm.cs",
@@ -188,7 +188,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "InstallationForm.cs [Design]",
               "DocumentMoniker": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\InstallationForm.cs",
               "RelativeDocumentMoniker": "AssetTrackingPrototype\\Forms\\InstallationForm.cs",
@@ -207,7 +207,7 @@
               "RelativeDocumentMoniker": "AssetTrackingPrototype\\Forms\\InstallationManagementForm.cs",
               "ToolTip": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\InstallationManagementForm.cs",
               "RelativeToolTip": "AssetTrackingPrototype\\Forms\\InstallationManagementForm.cs",
-              "ViewState": "AgIAAGkAAACAsGcIx2QowJoAAAANAAAAAAAAAA==",
+              "ViewState": "AgIAAHQAAAAAYkmAmooawKIAAABAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-23T02:44:54.23Z",
               "EditorCaption": "",
@@ -215,7 +215,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 6,
               "Title": "InstallationManagementForm.cs [Design]",
               "DocumentMoniker": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\InstallationManagementForm.cs",
               "RelativeDocumentMoniker": "AssetTrackingPrototype\\Forms\\InstallationManagementForm.cs",
@@ -228,13 +228,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 1,
               "Title": "InstallationRepository.cs",
               "DocumentMoniker": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Repositories\\InstallationRepository.cs",
               "RelativeDocumentMoniker": "AssetTrackingPrototype\\Repositories\\InstallationRepository.cs",
               "ToolTip": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Repositories\\InstallationRepository.cs",
               "RelativeToolTip": "AssetTrackingPrototype\\Repositories\\InstallationRepository.cs",
-              "ViewState": "AgIAAHsAAAAAAAAAAAAwwLoAAAABAAAAAAAAAA==",
+              "ViewState": "AgIAAKUAAAAAAAAAAAAwwNUAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-23T02:35:06.944Z",
               "EditorCaption": "",
@@ -311,7 +311,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 5,
               "Title": "DashboardForm.cs",
               "DocumentMoniker": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\DashboardForm.cs",
               "RelativeDocumentMoniker": "AssetTrackingPrototype\\Forms\\DashboardForm.cs",
@@ -325,7 +325,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "DashboardForm.cs [Design]",
               "DocumentMoniker": "C:\\Users\\joshu\\Documents\\GitHub\\Project-Development\\AssetTrackingPrototype\\AssetTrackingPrototype\\Forms\\DashboardForm.cs",
               "RelativeDocumentMoniker": "AssetTrackingPrototype\\Forms\\DashboardForm.cs",

@@ -151,6 +151,7 @@
     <Compile Include="Models\SoftwareAsset.cs" />
     <Compile Include="Repositories\AuthenticationRepository.cs" />
     <Compile Include="Repositories\DashboardRepository.cs" />
+    <Compile Include="Repositories\EmployeeAssetRepository.cs" />
     <Compile Include="Repositories\EmployeeRespository.cs" />
     <Compile Include="Repositories\HardwareRepository.cs" />
     <Compile Include="Repositories\InstallationRepository.cs" />

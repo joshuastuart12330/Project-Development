@@ -27,3 +27,9 @@ C:\Users\joshu\Documents\GitHub\Project-Development\AssetTrackingPrototype\Asset
 C:\Users\joshu\Documents\GitHub\Project-Development\AssetTrackingPrototype\AssetTrackingPrototype\obj\Debug\AssetTrackingPrototype.Forms.SoftwareForm.resources
 C:\Users\joshu\Documents\GitHub\Project-Development\AssetTrackingPrototype\AssetTrackingPrototype\obj\Debug\AssetTrackingPrototype.Forms.InstallationForm.resources
 C:\Users\joshu\Documents\GitHub\Project-Development\AssetTrackingPrototype\AssetTrackingPrototype\obj\Debug\AssetTrackingPrototype.Forms.InstallationManagementForm.resources
+C:\Users\joshu\Documents\GitHub\Project-Development\AssetTrackingPrototype\AssetTrackingPrototype\bin\Debug\Isopoh.Cryptography.Argon2.dll
+C:\Users\joshu\Documents\GitHub\Project-Development\AssetTrackingPrototype\AssetTrackingPrototype\bin\Debug\Isopoh.Cryptography.Blake2b.dll
+C:\Users\joshu\Documents\GitHub\Project-Development\AssetTrackingPrototype\AssetTrackingPrototype\bin\Debug\Isopoh.Cryptography.SecureArray.dll
+C:\Users\joshu\Documents\GitHub\Project-Development\AssetTrackingPrototype\AssetTrackingPrototype\bin\Debug\Isopoh.Cryptography.Argon2.xml
+C:\Users\joshu\Documents\GitHub\Project-Development\AssetTrackingPrototype\AssetTrackingPrototype\bin\Debug\Isopoh.Cryptography.Blake2b.xml
+C:\Users\joshu\Documents\GitHub\Project-Development\AssetTrackingPrototype\AssetTrackingPrototype\bin\Debug\Isopoh.Cryptography.SecureArray.xml

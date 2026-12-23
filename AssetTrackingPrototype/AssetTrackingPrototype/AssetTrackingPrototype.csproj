@@ -33,6 +33,15 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="Isopoh.Cryptography.Argon2, Version=1.0.0.0, Culture=neutral, PublicKeyToken=ce4f270b5b22aea9, processorArchitecture=MSIL">
+      <HintPath>..\packages\Isopoh.Cryptography.Argon2.2.0.0\lib\netstandard2.0\Isopoh.Cryptography.Argon2.dll</HintPath>
+    </Reference>
+    <Reference Include="Isopoh.Cryptography.Blake2b, Version=1.0.0.0, Culture=neutral, PublicKeyToken=ce4f270b5b22aea9, processorArchitecture=MSIL">
+      <HintPath>..\packages\Isopoh.Cryptography.Blake2b.2.0.0\lib\netstandard2.0\Isopoh.Cryptography.Blake2b.dll</HintPath>
+    </Reference>
+    <Reference Include="Isopoh.Cryptography.SecureArray, Version=1.0.0.0, Culture=neutral, PublicKeyToken=ce4f270b5b22aea9, processorArchitecture=MSIL">
+      <HintPath>..\packages\Isopoh.Cryptography.SecureArray.2.0.0\lib\netstandard2.0\Isopoh.Cryptography.SecureArray.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Buffers, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
       <HintPath>..\packages\System.Buffers.4.6.1\lib\net462\System.Buffers.dll</HintPath>
@@ -125,6 +134,7 @@
     <Compile Include="Models\EmployeeDependencies.cs" />
     <Compile Include="Models\HardwareAsset.cs" />
     <Compile Include="Models\Installation.cs" />
+    <Compile Include="Models\UserAccount.cs" />
     <Compile Include="mssql2500520DataSet.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -133,15 +143,20 @@
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Models\SoftwareAsset.cs" />
+    <Compile Include="Repositories\AuthenticationRepository.cs" />
     <Compile Include="Repositories\DashboardRepository.cs" />
     <Compile Include="Repositories\EmployeeRespository.cs" />
     <Compile Include="Repositories\HardwareRepository.cs" />
     <Compile Include="Repositories\InstallationRepository.cs" />
     <Compile Include="Repositories\SoftwareRepository.cs" />
     <Compile Include="Security\DatabaseConfig.cs" />
+    <Compile Include="Security\PasswordService.cs" />
+    <Compile Include="Security\UserSession.cs" />
+    <Compile Include="Sevices\AuthenticationService.cs" />
     <Compile Include="Sevices\HardwareService.cs" />
     <Compile Include="Sevices\SoftwareService.cs" />
     <Compile Include="Validation\EmployeeValidator.cs" />
+    <Compile Include="Validation\PasswordValidator.cs" />
     <Compile Include="Validation\SoftwareValidator.cs" />
     <EmbeddedResource Include="Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
